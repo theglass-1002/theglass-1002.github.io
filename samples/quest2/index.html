@@ -87,6 +87,17 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .lamp{left:33%;bottom:60px;width:4px;height:56px;background:#FFE673;border:0;box-shadow:0 0 0 2px #34243F}.lamp::before{content:'';position:absolute;left:-10px;top:-6px;width:24px;height:8px;background:#FFB570;box-shadow:0 0 0 2px #34243F}
 .pot{bottom:4px;width:32px;height:14px;background:#BF615A;box-shadow:0 0 0 2px #34243F}.pot::before{content:'';position:absolute;left:2px;bottom:100%;width:28px;height:20px;background:#9FCCCD;box-shadow:0 0 0 2px #34243F;border-radius:12px 12px 0 0}
 .tile.scr3{box-shadow:4px 4px 0 #BF615A}
+/* R25 no-overlap labels */
+.tile.scr3 .tn,.tile.scr3 .bd{display:none!important}
+.obj.is-sel::before,.obj::before{display:none!important}
+.tile.scr3 .bd{right:6px!important;bottom:6px!important;z-index:3}
+.obj{gap:8px!important}.obj .cs{position:static!important;order:-1;transform:none!important;margin:0 0 2px;top:auto!important;left:auto!important}
+.obj.is-sel .tile{transform:translateY(-4px)!important;box-shadow:0 10px 0 var(--line),0 0 0 4px #fff,0 0 0 7px #8FD8D6!important}
+.obj:hover .tile,.obj:focus-visible .tile{transform:translateY(-3px)!important}
+.tile.scr3 img{border-radius:8px}
+.cont h3{-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important;line-height:1.35}
+.mission p.pr{-webkit-line-clamp:3!important}
+
 .lights{background:radial-gradient(#FFE673 1.6px,transparent 2.2px) 0 0/16px 20px}.lights--far{opacity:.55}.lights--mid{opacity:.8}.lights--near{display:none}
 .paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .paths path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -180,7 +191,7 @@ footer{padding:28px 24px 96px;text-align:center;color:var(--mute);font-size:14px
 .cont .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.cont .btn{min-height:48px;min-width:160px}
 .btn--ghost2{background:transparent!important;color:var(--paper)!important;border-color:var(--paper)!important;box-shadow:none!important}
 @media (max-width:1023px){.stages{grid-template-columns:1fr 1fr}.inv{grid-template-columns:repeat(2,calc((100% - 24px)/2))}.savebox{grid-template-columns:40fr 60fr}.zone{padding:64px 0 0}.zone--save{padding:64px 0 80px}}
-@media (max-width:767px){.railline{height:48px}.zone{padding:48px 0 0}.zone .wrap{padding:0 20px}.zone--save{padding:48px 0 80px}.zone--inv{padding-bottom:48px;margin-top:48px}.stages,.inv{grid-template-columns:1fr;gap:16px}.stages::before,.stg-card::before,.stg-card.on::after{display:none}.savebox{grid-template-columns:1fr}.slot01{border-right:0;border-bottom:3px dashed #5a6178}.cont h3{font-size:18px}.item{min-height:200px}.stg-card{min-height:200px}.hudhead h2{font-size:26px}}
+@media (max-width:767px){.cont h3{font-size:16px!important;line-height:1.4!important}.railline{height:48px}.zone{padding:48px 0 0}.zone .wrap{padding:0 20px}.zone--save{padding:48px 0 80px}.zone--inv{padding-bottom:48px;margin-top:48px}.stages,.inv{grid-template-columns:1fr;gap:16px}.stages::before,.stg-card::before,.stg-card.on::after{display:none}.savebox{grid-template-columns:1fr}.slot01{border-right:0;border-bottom:3px dashed #5a6178}.cont h3{font-size:18px}.item{min-height:200px}.stg-card{min-height:200px}.hudhead h2{font-size:26px}}
 
 /* ===== v3: 파스텔 스테이지 타일 ===== */
 .ic{display:block;width:var(--s,52px);height:var(--s,52px);background:var(--ink);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
