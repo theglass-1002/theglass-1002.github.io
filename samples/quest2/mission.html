@@ -102,6 +102,13 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 #lb::backdrop{background:rgba(36,59,100,.6)}#lb img{display:block;max-width:100%;max-height:74vh;margin:0 auto}#lb p{margin:10px 0 0;font-size:15px}
 #lb-x{float:right;min-height:44px;margin:0 0 8px 8px;padding:8px 14px;background:var(--limec);border:3px solid var(--line);font:400 11px var(--pixel);cursor:pointer}
 @media (max-width:768px){.cs{padding:16px 14px 4px;font-size:16px}.acc>summary{font-size:17px;padding:10px 14px}.gh{font-size:22px}.gh span{display:block;margin:4px 0 0}.cs .fig-pair,.cs .shots-row,.cs .split,.cs .lanes__cols,.cs .sitemap,.cs .compare,.cs .story{grid-template-columns:1fr}.cs figure{padding:8px}}
+
+/* v4: 섹션을 퀘스트 카드처럼 */
+.acc:nth-child(3n+1)>summary::before{background:var(--mintc)}.acc:nth-child(3n+2)>summary::before{background:var(--skyc)}.acc:nth-child(3n)>summary::before{background:var(--limec)}
+.acc>summary{counter-increment:q;background:linear-gradient(90deg,var(--bg2),var(--paper))}
+.acc>summary::after{content:"QUEST " counter(q,decimal-leading-zero);margin-left:auto;font:400 10px var(--pixel);color:var(--brick-t)}
+#gal-body{counter-reset:q}
+.acc[open]{box-shadow:7px 7px 0 var(--line)}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.shots .main{min-height:220px}}
 @media (max-width:768px){.bar{padding:0 12px;height:60px}.bar a.n:not(.cur){display:none}.head h1{font-size:28px}.wrap{padding:0 12px}.blk{margin-bottom:40px}.nav3 .btn{width:100%}.shots .main{box-shadow:5px 5px 0 var(--ink);height:220px;min-height:220px;max-height:220px}.meta{display:none}.hero{padding-bottom:8px}.head h1{font-size:26px}.head{padding:12px 0 8px}.thumbs{margin-top:8px}.thumbs button{width:72px}.thumbs img{height:36px}.railbar{margin-bottom:8px}.blk.big h2{margin-bottom:8px}.blk.big p{font-size:17px}}
 
