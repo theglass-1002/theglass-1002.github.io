@@ -55,9 +55,11 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .cap{color:var(--mute);font-size:14px;margin-top:8px}
 .meta{background:var(--bg2);border:2px solid var(--tan);padding:20px;display:grid;gap:16px}
 .meta dt{font:400 10px/1.6 var(--pixel);color:#1E63B5}.meta dd{font-size:16px;font-weight:600;margin-top:2px}
-.stack{max-width:680px;padding-bottom:64px}
+.stack{max-width:1120px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:0 48px;align-items:start}
+.stack>.blk{max-width:none}.stack>.blk.big{grid-column:1;grid-row:1}.stack>.blk.mypart{grid-column:2;grid-row:1/span 2;position:sticky;top:88px;background:var(--bg2);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:20px;margin:0}.stack>.blk.solu{grid-column:1;grid-row:2}
+.stack .railbar{grid-column:1/-1}
 .railbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:4px solid var(--ink);font:400 12px var(--pixel)}.railbar .node{width:20px;height:20px;background:var(--yellow);border:4px solid var(--ink)}.railbar b{margin-left:auto;font:400 14px var(--pixel);color:var(--mute)}
-.blk{margin-bottom:64px;max-width:640px}
+.blk{margin-bottom:48px;max-width:760px}
 .blk h2{font:400 12px/1.7 var(--pixel);color:#1E63B5;margin-bottom:14px;text-transform:uppercase}
 .blk h2 span{color:var(--ink);font:700 16px var(--body);margin-left:8px;text-transform:none}
 .blk p{font-size:17px;line-height:1.7}.blk ul{padding-left:20px}.blk li{margin-bottom:10px;font-size:17px;line-height:1.6}
@@ -109,7 +111,7 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 .acc>summary::after{content:"QUEST " counter(q,decimal-leading-zero);margin-left:auto;font:400 10px var(--pixel);color:var(--brick-t)}
 #gal-body{counter-reset:q}
 .acc[open]{box-shadow:7px 7px 0 var(--line)}
-@media (max-width:900px){.hero{grid-template-columns:1fr}.shots .main{min-height:220px}}
+@media (max-width:900px){.stack{grid-template-columns:1fr}.stack>.blk.mypart,.stack>.blk.big,.stack>.blk.solu{grid-column:1;grid-row:auto;position:static}.hero{grid-template-columns:1fr}.shots .main{min-height:220px}}
 @media (max-width:768px){.bar{padding:0 12px;height:60px}.bar a.n:not(.cur){display:none}.head h1{font-size:28px}.wrap{padding:0 12px}.blk{margin-bottom:40px}.nav3 .btn{width:100%}.shots .main{box-shadow:5px 5px 0 var(--ink);height:220px;min-height:220px;max-height:220px}.meta{display:none}.hero{padding-bottom:8px}.head h1{font-size:26px}.head{padding:12px 0 8px}.thumbs{margin-top:8px}.thumbs button{width:72px}.thumbs img{height:36px}.railbar{margin-bottom:8px}.blk.big h2{margin-bottom:8px}.blk.big p{font-size:17px}}
 
 </style></head>
@@ -138,8 +140,8 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 <div class="stack">
   <div class="railbar" aria-hidden="true"><span class="node"></span><span>MISSION DOSSIER</span><b>01 / 06</b></div>
   <section class="blk big"><h2>01 &middot; Problem<span>이 프로젝트가 풀려던 문제</span></h2><p id="d-problem"></p></section>
-  <section class="blk"><h2>02 &middot; My part<span>제가 한 일</span></h2><ul id="d-did"></ul></section>
-  <section class="blk"><h2>03 &middot; Solution<span>어려웠던 점과 해결 방식</span></h2><p id="d-solved"></p></section>
+  <section class="blk mypart"><h2>02 &middot; My part<span>제가 한 일</span></h2><ul id="d-did"></ul></section>
+  <section class="blk solu"><h2>03 &middot; Solution<span>어려웠던 점과 해결 방식</span></h2><p id="d-solved"></p></section>
 </div>
 <section class="gal" id="gal" aria-labelledby="gal-t"><div class="railbar" aria-hidden="true"><span class="node"></span><span>FULL CASE STUDY</span><b id="gal-n"></b></div><h2 id="gal-t" class="gh">04 &middot; 원문 전체 <span>원본 글·이미지·영상 그대로</span></h2><div class="gtools"><button type="button" class="btn btn--ghost" id="gal-all" aria-pressed="false">EXPAND ALL</button><a class="btn btn--cyan" id="gal-orig" href="#">ORIGINAL PAGE &#9654;</a></div><div id="gal-body"></div></section>
 <div class="stack">
