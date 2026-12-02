@@ -87,6 +87,20 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .lamp{left:33%;bottom:60px;width:4px;height:56px;background:#FFE673;border:0;box-shadow:0 0 0 2px #34243F}.lamp::before{content:'';position:absolute;left:-10px;top:-6px;width:24px;height:8px;background:#FFB570;box-shadow:0 0 0 2px #34243F}
 .pot{bottom:4px;width:32px;height:14px;background:#BF615A;box-shadow:0 0 0 2px #34243F}.pot::before{content:'';position:absolute;left:2px;bottom:100%;width:28px;height:20px;background:#9FCCCD;box-shadow:0 0 0 2px #34243F;border-radius:12px 12px 0 0}
 .tile.scr3{box-shadow:4px 4px 0 #BF615A}
+/* R26 maple-style field map */
+.map{background:linear-gradient(180deg,#5EC1F5 0%,#9BDBFA 45%,#D6F3FF 72%,#D6F3FF 100%)!important}
+.map::before{content:'';position:absolute;left:0;right:0;bottom:44px;height:46%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 340px 120px at 12% 100%,#8FE07A 0 98%,transparent 100%),radial-gradient(ellipse 420px 150px at 42% 100%,#74CF5E 0 98%,transparent 100%),radial-gradient(ellipse 380px 130px at 72% 100%,#8FE07A 0 98%,transparent 100%),radial-gradient(ellipse 360px 110px at 98% 100%,#74CF5E 0 98%,transparent 100%)}
+.map::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;z-index:1;background:linear-gradient(180deg,#58C23F 0 12px,#3E9F2E 12px 16px,#C48A4B 16px 30px,#A8703A 30px 100%);border-top:3px solid #34243F}
+.skyline,.stars{display:none!important}
+.sun{background:#FFE673!important;box-shadow:0 0 0 6px rgba(255,230,115,.45)!important}
+.cloud{background:#FFFFFF!important;border:3px solid #34243F!important;height:26px!important}
+.paths .rd0{stroke:#F3D9A0!important;stroke-width:10!important}
+.prop.pot{background:#6A3F1E!important;bottom:34px!important}.prop.pot::before{background:#4FC43A!important;box-shadow:0 0 0 2px #34243F!important}
+.prop.lamp{bottom:46px!important;height:44px!important;background:#C48A4B!important}.prop.lamp::before{background:#FFE673!important}
+.prop.ant{display:none!important}
+.hero-char{z-index:3}
+.obj .nm,.obj .no{border-color:#34243F!important}
+.tile.scr3{box-shadow:4px 4px 0 #8A5A2B!important}
 /* R25 no-overlap labels */
 .tile.scr3 .tn,.tile.scr3 .bd{display:none!important}
 .obj.is-sel::before,.obj::before{display:none!important}
