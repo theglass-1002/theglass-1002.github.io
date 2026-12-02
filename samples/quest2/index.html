@@ -62,6 +62,7 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .hint{margin-top:6px;font:600 13px/1.4 var(--body);color:#5D4A64}.h-touch{display:none}@media (hover:none){.h-mouse{display:none}.h-touch{display:inline}}
 /* L2 패널 */
 .hud{width:100%;background:var(--bg2);border:2px solid var(--tan);padding:8px 12px}.hud .label{display:none}
+.hudtop{display:flex;gap:12px;align-items:center;margin-bottom:6px}.hud .ph{width:64px;height:64px;object-fit:cover;object-position:top;border:3px solid var(--line);border-radius:14px;background:#fff;flex:none}
 .hud h2{font-size:20px;font-weight:800;line-height:1.2}.hud .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0}
 .slot{position:relative}
@@ -200,6 +201,17 @@ footer{padding:28px 24px 96px;text-align:center;color:var(--mute);font-size:14px
 @media (prefers-reduced-motion:reduce){.obj.is-sel::before{animation:none}}
 @media (max-width:768px){.tile{width:72px;height:72px;border-radius:16px}.tile .ic,.item .ico .ic{--s:40px}.obj{min-width:0}.obj.is-sel .tile{transform:none;box-shadow:0 6px 0 var(--ink),0 0 0 4px #FF7AA8}.obj.is-sel::before{display:none}.sc{display:none}}
 
+.zone--char{background:var(--bg);padding-top:0!important;padding-bottom:16px}
+.charbox{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;gap:32px;align-items:start}
+.portrait{margin:0;border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);background:#fff}
+.portrait img{display:block;width:100%;height:auto}.portrait figcaption{padding:10px 14px;border-top:3px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.portrait figcaption b{font-size:18px}.portrait figcaption span{font:400 9px var(--pixel);color:var(--brick-t)}
+.bio .say{font-size:24px;font-weight:800;line-height:1.35;margin:0 0 14px}.bio p{font-size:17px;line-height:1.75;margin:0 0 12px;max-width:640px}
+.facts2{margin:16px 0 0}.facts2 div{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:2px solid var(--line);background:#fff}.facts2 dt{font:400 9px var(--pixel);color:var(--brick-t)}.facts2 dd{font-weight:800}
+.invbox{padding:20px;background:var(--bg2);border:2px solid var(--line)}.invg p{margin:10px 0 0;font-size:15px;line-height:1.6}.invg b{display:block;font:400 10px var(--pixel);color:var(--brick-t);margin-bottom:2px}
+@media (max-width:1023px){.charbox{grid-template-columns:220px minmax(0,1fr)}.invbox{grid-column:1/-1}}
+@media (max-width:767px){.charbox{grid-template-columns:1fr}.portrait{max-width:240px}.bio .say{font-size:20px}}
+
 @media (max-width:1100px){.title{font-size:30px}.intro{grid-template-columns:1fr}}
 @media (max-width:900px){.mission{grid-template-columns:1fr}.m-mon{max-width:320px}}
 @media (max-width:768px){
@@ -229,7 +241,7 @@ footer{padding:28px 24px 96px;text-align:center;color:var(--mute);font-size:14px
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 <header class="bar">
   <a class="brand" href="#top">YURI'S QUEST</a>
-  <a class="nav cur" href="#top" aria-current="page">map</a><a class="nav" href="#side">side</a><a class="nav" href="#log">log</a><a class="nav" href="#save">contact</a>
+  <a class="nav cur" href="#top" aria-current="page">map</a><a class="nav" href="#about">about</a><a class="nav" href="#side">side</a><a class="nav" href="#log">log</a><a class="nav" href="#save">contact</a>
   <div class="bgm" id="bgm" role="group" aria-label="배경음악 컨트롤" data-en-label="Background music controls">
   <button type="button" id="bgm-play" aria-pressed="false" aria-label="배경음악 재생" title="BGM">&#9835;</button>
   <span class="t" id="bgm-t" aria-live="polite">BGM OFF</span>
@@ -251,9 +263,10 @@ footer{padding:28px 24px 96px;text-align:center;color:var(--mute);font-size:14px
       <p class="hint"><span class="h-mouse">HOVER TO INSPECT &middot; CLICK TO OPEN &middot; ARROW KEYS TO MOVE</span><span class="h-touch">TAP TO SELECT &middot; TAP AGAIN TO OPEN</span></p>
     </div>
   <aside class="hud" aria-labelledby="ch-t">
+      <div class="hudtop"><img class="ph" src="../../images/profile/jung-yuri.webp" width="64" height="64" alt="정유리 프로필 사진" data-en-alt="Profile photo of Yuri Jung"><div>
     <p class="label">character</p>
     <h2 id="ch-t" data-en="Yuri Jung">정유리</h2>
-    <p class="meta">Frontend Developer · <span data-en="3 yrs 10 mos">약 3년 10개월</span></p>
+    <p class="meta">Frontend Developer · <span data-en="3 yrs 10 mos">약 3년 10개월</span></p></div></div>
     <ul class="slots" aria-label="inventory">
       <li class="slot"><button type="button" aria-describedby="t1" style="--c:var(--cyan)"><i></i>AI SERVICE</button><div class="tip" id="t1" role="tooltip" data-en="Gemini API voice ordering that keeps going by touch when voice fails.">Gemini API 음성 주문. 음성이 끊겨도 터치로 이어지게 설계합니다.</div></li>
       <li class="slot"><button type="button" aria-describedby="t2" style="--c:var(--green)"><i></i>ACCESS</button><div class="tip" id="t2" role="tooltip" data-en="Screens that a first-time user can follow without getting lost.">처음 사용하는 사람도 헤매지 않는 화면 흐름을 설계합니다.</div></li>
@@ -287,6 +300,23 @@ footer{padding:28px 24px 96px;text-align:center;color:var(--mute);font-size:14px
   </section>
 </div>
 
+<div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">CHARACTER</span></div>
+<section class="zone zone--char" id="about" aria-labelledby="ab-t"><div class="wrap">
+  <div class="hudhead"><span class="prog">00 / 03</span><h2 id="ab-t"><span class="state-tag">CHARACTER</span> <span data-en="About">소개</span></h2><span class="label">profile</span></div>
+  <div class="charbox">
+    <figure class="portrait"><img src="../../images/profile/jung-yuri.webp" width="600" height="851" alt="정유리 프로필 사진" data-en-alt="Profile photo of Yuri Jung" loading="lazy"><figcaption><b data-en="Yuri Jung">정유리</b><span>Frontend Developer</span></figcaption></figure>
+    <div class="bio">
+      <p class="say" data-en="I build screens people can use on their first try.">처음 쓰는 사람도 헤매지 않는 화면을 만드는 개발자</p>
+      <p data-en="When building a voice-ordering kiosk, what I wrestled with longest was the customer&#39;s worry: “Is it even listening to me?” The answer turned out to be a single “Listening” indicator at the top of the screen.">음성 주문 키오스크를 만들 때 제일 오래 붙잡은 건 ‘지금 내 말 듣고 있나?’ 하는 손님의 불안이었어요. 답은 화면 맨 위의 ‘듣고 있어요’ 표시 하나였어요.</p>
+      <p data-en="I like finding and fixing those small moments where people get stuck. I spent two and a half years building a vet app at Zentry, and now I work on the frontend at Withmind.">이렇게 사소한 데서 막히는 순간을 찾아 고치는 일을 좋아해요. 젠트리에서 2년 반 동안 수의사용 앱을 만들었고, 지금은 위드마인드에서 프론트엔드를 맡고 있어요.</p>
+      <p class="label" style="margin:16px 0 8px">strengths</p>
+      <ul class="chips"><li data-en="Web accessibility">웹 접근성</li><li data-en="AI service integration">AI 서비스 연동</li><li data-en="Real-time interfaces">실시간 화면</li><li data-en="Responsive UI">반응형 화면</li><li data-en="Working with planners and designers">기획·디자인 협업</li></ul>
+      <dl class="facts2"><div><dt data-en="Total experience">총경력</dt><dd data-en="3 yrs 10 mos">3년 10개월</dd></div></dl>
+    </div>
+    <div class="invbox"><p class="label">inventory · skills</p>
+      <div class="invg"><p><b>Frontend</b> HTML · CSS · JavaScript · TypeScript · React · Vite</p><p><b>Mobile</b> Flutter · Dart · Android · Java</p><p><b>Backend · Data</b> Firebase · Java Spring · MySQL · PHP · TCP</p><p><b>AI · Interactive</b> Gemini API · Speech recognition · Unity · Phaser.js</p></div></div>
+  </div>
+</div></section>
 <div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">STAGE</span></div>
 <section class="zone zone--log" id="log" aria-labelledby="lg-t"><div class="wrap">
   <div class="hudhead"><span class="prog">01 / 03</span><h2 id="lg-t"><span class="state-tag">STAGE</span> <span data-en="Career">경력</span></h2><span class="label">quest log</span></div>
@@ -363,7 +393,7 @@ footer{padding:28px 24px 96px;text-align:center;color:var(--mute);font-size:14px
   if(q==='en')setLang('en');
 
   /* ---- BGM (opt-in, Howler) ---- */
-  var SRC=['../../assets/audio/bgm/menu-loop.ogg','../../assets/audio/bgm/menu-loop.mp3'],TRACK='LOFI LOOP';
+  var SRC=['audio/menu-loop.ogg','audio/menu-loop.mp3'],TRACK='LOFI LOOP';
   var ask=$('#ask'),btn=$('#bgm-play'),mute=$('#bgm-mute'),vol=$('#bgm-vol'),lab=$('#bgm-t'),bgm=$('#bgm'),howl=null,playing=false,muted=store('bgm-mute')==='1',failed=false;
   var savedVol=parseInt(store('bgm-vol'),10);vol.value=isNaN(savedVol)?16:Math.max(0,Math.min(100,savedVol));
   function ui(){
