@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION DOSSIER — YURI'S FRONTEND QUEST</title><meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+:root{--bg:#F3FAFF;--bg2:#E4F4FF;--paper:#FFFFFF;--ink:#26335A;--mute:#566588;
+  --sky:#A9DEFF;--mint:#A8F0D8;--pink:#FFC2DC;--lemon:#FFE79A;--lav:#CDBFFF;--peach:#FFD0B0;--blue:#2F5FD0;
+  --coral:#FF8FB8;--teal:#A8F0D8;--yellow:#FFE79A;--tan:#CFE6F7;--line:#26335A;--sage-l:#E4F4FF;--brick-t:#2F5FD0;
+  --panel:#FFFFFF;--green:#A8F0D8;--cyan:#A9DEFF;--amber:#FFE79A;
+  --pixel:'Press Start 2P','Pretendard Variable',monospace;--body:'Pretendard Variable',Pretendard,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--yellow);color:var(--ink);padding:14px;min-height:44px;z-index:99;font:400 11px var(--pixel);border:3px solid var(--ink)}.skip:focus{top:8px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px var(--yellow)}
+.label{font:400 11px/1.7 var(--pixel);color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;cursor:pointer;font:400 12px/1.4 var(--pixel);text-decoration:none;color:var(--ink);background:var(--pink);text-transform:uppercase;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn--cyan{background:var(--sky)}.btn--amber{background:var(--yellow)}.btn--ghost{background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{font:600 14px/1 var(--body);padding:8px 12px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;color:var(--ink)}
+.ask{position:fixed;inset:0;z-index:80;background:rgba(36,27,53,.55);display:none;align-items:center;justify-content:center;padding:20px}.ask.on{display:flex}
+.ask .panel{max-width:440px;text-align:center;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px 24px}
+.ask h2{font:400 15px/1.8 var(--pixel);color:var(--ink);margin-bottom:10px}.ask p{color:var(--mute);margin-bottom:22px;font-size:16px}
+.ask .row{display:flex;gap:16px;justify-content:center}
+.bgm{position:relative;z-index:60;display:flex;align-items:center;gap:8px;padding:2px 6px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 9px/1 var(--pixel)}
+.bgm button{min-width:44px;min-height:44px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font:400 12px var(--pixel);cursor:pointer}.bgm button[aria-pressed=true]{background:var(--sage-l)}
+.bgm input{width:64px;accent-color:#FF7AA8}.bgm .t{color:var(--ink);max-width:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;height:72px;padding:0 24px;background:var(--bg);border-bottom:3px solid var(--ink)}
+.bar a{font:400 11px/1 var(--pixel);color:var(--ink);text-decoration:none;padding:20px 10px;text-transform:uppercase}.bar a:hover{color:var(--coral)}
+.bar .brand{font-size:13px;margin-right:auto;padding:0;min-height:44px;display:inline-flex;align-items:center}.bar .brand::before{content:"";width:18px;height:18px;background:var(--coral);border:3px solid var(--ink);margin-right:10px}
+.bar a.cur{box-shadow:inset 0 -5px 0 var(--coral)}
+.bar a.nb{background:var(--teal);padding:12px 16px;min-height:44px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.head{padding:20px 0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font:400 10px/1 var(--pixel);padding:7px 9px;background:var(--teal);color:var(--ink);border:2px solid var(--ink)}.badge.wip{background:var(--yellow)}.badge.sq{background:var(--coral)}
+.head h1{font-size:36px;font-weight:800;line-height:1.2;margin:6px 0 4px;letter-spacing:-.01em}
+.head .one{color:var(--ink);max-width:640px;font-size:16px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,72fr) minmax(0,28fr);gap:32px;align-items:start;padding-bottom:24px}
+.shots .main{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--paper);height:420px;min-height:420px;max-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shots .main img{width:100%;height:100%;max-height:414px;object-fit:contain}
+.thumbs{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}.cap{display:none}
+.thumbs button{min-width:44px;min-height:44px;width:88px;padding:0;border:3px solid var(--ink);background:var(--paper);cursor:pointer;opacity:.65}.thumbs button[aria-pressed=true]{border-color:var(--coral);opacity:1;box-shadow:3px 3px 0 var(--ink)}
+.thumbs img{width:100%;height:44px;object-fit:cover}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+.meta{background:var(--bg2);border:2px solid var(--tan);padding:20px;display:grid;gap:16px}
+.meta dt{font:400 10px/1.6 var(--pixel);color:#0E7C69}.meta dd{font-size:16px;font-weight:600;margin-top:2px}
+.stack{max-width:680px;padding-bottom:64px}
+.railbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:4px solid var(--ink);font:400 12px var(--pixel)}.railbar .node{width:20px;height:20px;background:var(--yellow);border:4px solid var(--ink)}.railbar b{margin-left:auto;font:400 14px var(--pixel);color:var(--mute)}
+.blk{margin-bottom:64px;max-width:640px}
+.blk h2{font:400 12px/1.7 var(--pixel);color:#0E7C69;margin-bottom:14px;text-transform:uppercase}
+.blk h2 span{color:var(--ink);font:700 16px var(--body);margin-left:8px;text-transform:none}
+.blk p{font-size:17px;line-height:1.7}.blk ul{padding-left:20px}.blk li{margin-bottom:10px;font-size:17px;line-height:1.6}
+.blk.big p{font-size:20px;font-weight:700;line-height:1.6}
+.card{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:24px;min-height:160px}#d-res{font-size:14px!important;color:var(--mute);line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0!important}.chips li{margin:0!important;font-size:14px!important}
+.nav3{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;padding:64px 0 96px}
+footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}footer a{display:inline-block;padding:10px 6px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.shots .main{min-height:220px}}
+@media (max-width:768px){.bar{padding:0 12px;height:60px}.bar a.n:not(.cur){display:none}.head h1{font-size:28px}.wrap{padding:0 12px}.blk{margin-bottom:40px}.nav3 .btn{width:100%}.shots .main{box-shadow:5px 5px 0 var(--ink);height:220px;min-height:220px;max-height:220px}.meta{display:none}.hero{padding-bottom:8px}.head h1{font-size:26px}.head{padding:12px 0 8px}.thumbs{margin-top:8px}.thumbs button{width:72px}.thumbs img{height:36px}.railbar{margin-bottom:8px}.blk.big h2{margin-bottom:8px}.blk.big p{font-size:17px}}
+
+</style></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><a class="brand" href="./#top">YURI'S QUEST</a><a class="n" href="./#top">map</a><a class="n cur" href="#main" aria-current="page">mission dossier</a><a class="n" href="./#log">log</a><a class="nb" href="./">&#9664; BACK TO MAP</a></header>
+<main id="main">
+<div class="wrap">
+<section class="head">
+  <div class="row"><span class="label" id="d-stage"></span><span class="badge" id="d-badge"></span><span class="label">mission dossier</span></div>
+  <h1 id="d-title"></h1>
+  <p class="one" id="d-one"></p>
+</section>
+<section class="hero">
+  <div class="shots">
+    <div class="main"><img id="d-img" src="" alt="" width="1200" height="750"></div>
+    <p class="cap" id="d-cap"></p>
+    <div class="thumbs" id="d-thumbs" role="group" aria-label="화면 선택"></div>
+  </div>
+  <dl class="meta">
+    <div><dt>PERIOD</dt><dd id="d-period"></dd></div>
+    <div><dt>TYPE</dt><dd id="d-nature"></dd></div>
+    <div><dt>ROLE</dt><dd id="d-role"></dd></div>
+  </dl>
+</section>
+<div class="stack">
+  <div class="railbar" aria-hidden="true"><span class="node"></span><span>MISSION DOSSIER</span><b>01 / 05</b></div>
+  <section class="blk big"><h2>01 &middot; Problem<span>이 프로젝트가 풀려던 문제</span></h2><p id="d-problem"></p></section>
+  <section class="blk"><h2>02 &middot; My part<span>제가 한 일</span></h2><ul id="d-did"></ul></section>
+  <section class="blk"><h2>03 &middot; Solution<span>어려웠던 점과 해결 방식</span></h2><p id="d-solved"></p></section>
+  <section class="blk"><h2>04 &middot; Tech loadout<span>사용 기술</span></h2><ul class="chips" id="d-tech"></ul></section>
+  <section class="blk card" id="d-res-wrap"><h2>05 &middot; Result<span>결과</span></h2><p id="d-res"></p><p style="margin-top:16px"><a class="btn btn--cyan" id="d-orig" href="#">FULL CASE STUDY &#9654;</a></p></section>
+</div>
+<nav class="nav3" aria-label="스테이지 이동"><a class="btn btn--ghost" id="d-prev" href="#">&#9664; PREVIOUS STAGE</a><a class="btn" href="./">BACK TO MAP</a><a class="btn btn--ghost" id="d-next" href="#">NEXT STAGE &#9654;</a></nav>
+</div></main>
+<footer><p>&copy; 2026 정유리 · <a href="../../index.html">현재 사이트</a> · <a href="../quest/">시안 1</a> · <a href="./">시안 2</a></p></footer>
+<script>
+(function(){
+  'use strict';
+  var D={"kiosk": {"no": "01", "st": "IN PROGRESS", "title": "홀로그램 AI 키오스크", "period": "2026.07 – 진행 중", "nature": "부산 실증 사업", "problem": "키오스크는 처음 쓰는 사람이 도움 없이 끝까지 가야 하는 화면입니다. 음성 입력은 기기가 지금 듣고 있는지 알 수 없어서, 반응이 없으면 손님이 같은 말을 반복하고 인식이 더 어긋납니다.", "role": "프론트엔드 개발 및 AI 연동", "did": ["음성·터치 병행 주문 화면: 듣고 있는 상태를 화면에 상시 표시, 음성이 안 되면 같은 화면에서 터치로 이어가도록 처리. 인식 3회 연속 실패 시 화면에서 고르도록 안내", "Gemini API 주문 해석: “아이스 아메리카노 라지 결제할게요” 한 문장에서 메뉴·수량·옵션 추출. 이름이 여러 메뉴에 걸리면 1회만 되묻고, 없는 메뉴·품절 메뉴는 담기지 않도록 차단", "주문·결제 플로우: 장바구니, 주문 확인, 매장·포장 선택, 결제 실패 복구, 완료 화면까지 구현. 결제 중 마이크·이동 버튼을 잠가 중복 승인 방지", "매장 운영자용 관리자 모드: 손님에게 보이지 않는 진입과 PIN 인증을 거쳐 결제 취소·품절·주문 접수 중단 처리"], "solved": "인식 상태(듣는 중/처리 중)를 화면 맨 위에 상시 표시하고, 음성 실패 시 같은 화면에서 터치로 넘어가도록 처리했습니다.", "tech": ["HTML5 · CSS3 · JavaScript", "Gemini API", "음성 인식 · 자연어 처리", "홀로그램 세로 화면 구성"], "result": "", "imgs": [["../../images/projects/kiosk/hero.webp", "주문 화면"], ["../../images/projects/kiosk/holo-speaking.webp", "AI 발화 화면"], ["../../images/projects/kiosk/admin-payment.webp", "관리자 결제 화면"]]}, "jango": {"no": "02", "st": "IN PROGRESS", "title": "장고", "period": "2026.04 – 진행 중", "nature": "정부과제", "problem": "카메라 앞에서 말하는 방식만 전제로 하면, 그렇게 할 수 없는 사용자는 면접을 시작조차 할 수 없습니다. 접근성을 나중에 점검할 항목이 아니라 화면 설계의 기준으로 두었습니다.", "role": "프론트엔드", "did": ["구직자·기업·복지관 3개 사이트 화면", "장애 유형별 맞춤 면접 화면", "웹 접근성 기준 화면 설계", "AI 분석 리포트 연동 (AI 모델은 과제 팀 담당, AI가 낸 분석 결과를 화면에 보여주는 부분 담당)"], "solved": "면접을 두 갈래로 분리했습니다. 말하기와 표정 인식이 가능하면 영상 면접, 청각·언어·안면장애가 있으면 질문을 읽고 답을 입력하는 텍스트 면접입니다. 두 방식 모두 같은 진행 패널을 쓰고, 단계를 아이콘과 글자로 함께 표시했습니다.", "tech": ["React 19", "TypeScript", "Firebase", "Vite", "React Router", "웹 접근성"], "result": "", "imgs": [["../../images/projects/jango/jango-main-cropped.webp", "구직자 메인"], ["../../images/projects/jango/jango-video-interview.webp", "영상 면접"], ["../../images/projects/jango/jango-text-interview.webp", "텍스트 면접"]]}, "zentry": {"no": "03", "st": "CLEAR", "title": "젠트리 · 두리틀", "period": "2022.09 – 2025.02 (2년 6개월)", "nature": "(주)젠트리 재직 중 참여", "problem": "같은 심박수라도 집에서 보호자가 보는 화면과 수술실에서 수의사가 보는 화면은 달라야 합니다. 보호자는 “며칠간의 흐름이 괜찮은가”, 수의사는 “지금 이 숫자가 위험한가”를 판단합니다.", "role": "프론트엔드 개발", "did": ["두리틀 벳 앱 화면 구현 (Flutter)", "싱글·마취 화면 TCP 수신값 표시", "젠트리 공식 웹사이트 React 리뉴얼", "관리자용 웹사이트 개발"], "solved": "목록은 찾는 화면이라 흰 배경에 정보를 촘촘히, 모니터는 지켜보는 화면이라 검은 배경에 숫자를 크게 배치했습니다. 값이 범위를 벗어나면 카드 전체를 붉게 바꾸고, 연결이 끊겨 값이 없을 때는 0이 아닌 --로 표시해 측정값 0과 미수신을 구분했습니다.", "tech": ["Flutter · Dart", "React", "TCP/IP · WebSocket", "REST API", "MySQL · MariaDB · Redis"], "result": "", "imgs": [["../../images/projects/zentry/zentry-device-hero.webp", "가정용 두리틀 밴드"], ["../../images/projects/zentry/zentry-vet-monitor.webp", "실시간 모니터"], ["../../images/projects/zentry/zentry-vet-list.webp", "환자 목록"]]}, "jobkok": {"no": "04", "st": "IN PROGRESS", "title": "잡콕", "period": "2025.09 – 2026.04 (8개월)", "nature": "정부과제", "problem": "입력 항목이 많은 이력서, 분석에 시간이 걸리는 모의면접, 조건이 늘수록 놓치기 쉬운 검색 필터. 화면이 상황을 먼저 알려 주어야 하는 지점이 많았습니다.", "role": "프론트엔드 UI/UX 개발 및 백엔드 연동", "did": ["Java Spring MVC 화면 개발", "AI 모의면접 프론트엔드", "이력서 작성·키워드 추천 UI", "채용 공고 검색·필터"], "solved": "이력서·면접 영상·분석 리포트의 공개 여부를 항목별로 설정하고 누구에게 어디까지 보이는지 화면에 함께 표시했습니다. 면접 분석 완료 여부는 목록에서 바로 보이게 하고, 적용된 검색 필터는 목록 위에 항상 유지했습니다.", "tech": ["Java Spring", "MySQL", "JavaScript", "반응형 웹", "AI 면접 분석 연동"], "result": "", "imgs": [["../../images/projects/jobkok/jobkok-main-cropped.webp", "메인"], ["../../images/projects/jobkok/jobkok-resume-write.webp", "이력서 작성"], ["../../images/projects/jobkok/jobkok-report-desktop.webp", "면접 분석 결과"]]}, "literacy": {"no": "05", "st": "CLEAR", "title": "문해력 탐험대 · 선생님", "period": "2025.09 – 2026.04 (8개월)", "nature": "교육 서비스", "problem": "교실에서는 학생별 읽기 습관과 수준을 파악하기 어렵습니다. 관리자 사이트는 등록·수정·삭제·업로드처럼 성공할 수도 실패할 수도 있는 작업이 많아, 결과가 화면에서 분명히 보여야 했습니다.", "role": "프론트엔드 개발", "did": ["학생 화면 고도화", "계정 유형별 화면 분기", "학생·선생님 등록과 배정", "진단 리포트 3단계", "기관 통계와 자료 관리"], "solved": "잘 됐는지, 문제가 생겼는지, 한 번 더 확인할지를 화면에 분명히 보여주는 데 가장 공을 들였습니다.", "tech": ["HTML", "CSS", "JavaScript", "데이터 시각화"], "result": "", "imgs": [["../../images/projects/literacy/literacy-lab-map.webp", "학생 탐험 지도"], ["../../images/projects/literacy/class-report-full.webp", "학급 리포트"], ["../../images/projects/literacy/student-diagnosis-result.webp", "진단 결과"]]}, "interview": {"no": "06", "st": "CLEAR", "title": "면접왕", "period": "2025.07 – 2025.09 (3개월)", "nature": "상용 서비스 (학원 납품)", "problem": "승무원학원에서 학생들이 반복 응시하는 서비스이고 대부분 처음 준비하는 사용자라, 무엇을 언제 해야 하는지 화면이 먼저 안내해야 했습니다.", "role": "퍼블리싱", "did": ["진로 선택·응시 설정 화면", "응시 전 안내·진행 화면", "결과 리포트 3단 구성", "응시 이력 화면"], "solved": "응시 전 카메라·마이크 확인 화면에서 무엇이 문제인지 그 자리에서 보이도록 안내 영역을 두었고, 남은 시간과 현재 단계를 항상 같은 위치에 표시했습니다. 해외 항공사 선택 시 영어 진행 안내를 선택 바로 아래에 노출했습니다.", "tech": ["HTML5", "CSS3", "JavaScript"], "result": "", "imgs": [["../../images/projects/interview/screen-1.webp", "진로 선택"], ["../../images/projects/interview/setup-airline.webp", "항공사 설정"], ["../../images/projects/interview/report-summary.webp", "결과 리포트"]]}, "newo": {"no": "SQ", "st": "SIDE QUEST", "title": "뉴오 (NEW:O)", "period": "2022.02 – 2022.06 (5개월)", "nature": "창업 프로젝트 (팀 4명)", "problem": "코로나로 대면 활동이 멈춘 학원 커뮤니티에는 용건이 없어도 같은 공간에 있다는 감각이 필요했습니다. 화상회의 도구는 회의가 있을 때만 켜집니다.", "role": "백엔드 40% · 프론트엔드 30% · 아이디어 30%", "did": ["백엔드 개발 (40%)", "프론트엔드 개발 (30%)", "아이디어 제공 (30%)", "게시판·할 일·멘토링처럼 기능 단위로 화면부터 서버까지 끝까지 담당"], "solved": "개발 전 사전 설문으로 “메타버스가 필요한가”가 아니라 이미 하고 있는 행동의 빈도를 물었고, 응답 57건을 바탕으로 기능 개발 순서를 정했습니다.", "tech": ["Phaser.js", "Java WebSocket", "PHP", "MariaDB · Redis"], "result": "사전 설문 응답 57건을 기능 개발 순서에 반영", "imgs": [["../../images/projects/newo/newo-landing.webp", "랜딩"], ["../../images/projects/newo/newo-metaverse.webp", "메타버스 공간"], ["../../images/projects/newo/newo-board.webp", "게시판"]]}, "energy": {"no": "SQ", "st": "AWARD", "title": "메타버스 에너지 전시관", "period": "2021.12.01 – 2022.01.12", "nature": "공모전 참가작 (팀 4명)", "problem": "공공 API의 에너지 데이터는 공개돼 있지만 표와 수치로만 존재해서 아무도 보지 않습니다. 그 데이터를 걸어 들어가 볼 수 있는 공간으로 바꾸는 시도였습니다.", "role": "팀장 · 기획과 팀 리딩", "did": ["팀장: 기획 및 팀 리딩", "프론트엔드 개발 (50%)", "아이디어 제공 및 개발 방향 설정 (40%)", "백엔드 개발 (10%)"], "solved": "표 대신 실제 가전제품 옆에 소비 전력을 표시해 자기 집을 떠올리며 값을 읽도록 구성했습니다. 전시 동선과 각 존에서 알게 될 내용을 먼저 정한 뒤 화면을 나눴습니다.", "tech": ["Unity", "C#", "MySQL", "공공 API 3종"], "result": "한전KDN 데이터 결합·활용 아이디어 공모전 아이디어 분야 장려상", "imgs": [["../../images/projects/energy/energy-data-exhibit.webp", "데이터 전시물"], ["../../images/projects/energy/energy-home-exhibit.webp", "가정 공간"], ["../../images/projects/energy/energy-award.webp", "수상"]]}, "careform": {"no": "SQ", "st": "CLEAR", "title": "케어팜", "period": "2021.10 – 2022.01 (4개월)", "nature": "개인 프로젝트 (1인 개발)", "problem": "간병은 급하게 필요해지는 경우가 많아 정보를 찾을 여유가 없습니다. 구인·구직 게시판 대신 양쪽 조건을 등록해 두면 매칭되는 구조로 설계했습니다.", "role": "기획 · 프론트엔드 · 백엔드 전체", "did": ["아이디어 제공 (100%)", "안드로이드 프론트엔드 개발 (100%)", "백엔드 개발 (100%)", "간병인 매칭, 위치 기준 요양 시설 검색"], "solved": "1인 프로젝트라 기능을 하나씩 끝까지 붙여 동작하는 상태를 유지하며 점진적으로 확장했습니다.", "tech": ["Java (Android)", "PHP", "MySQL", "카카오·네이버 API"], "result": "", "imgs": [["../../images/projects/careform/careform-splash.webp", "시작 화면"]]}, "sketchers": {"no": "SQ", "st": "CLEAR", "title": "스케치스 (Skeches)", "period": "2021.04 – 2021.05 (2개월)", "nature": "개인 프로젝트 (1인 개발)", "problem": "그림 연습에서 시간이 가장 오래 걸리는 일은 참고 자료 찾기입니다. 자료 수집과 분류를 함께 구현하고, 보면서 바로 연습할 수 있게 했습니다.", "role": "기획 · 프론트엔드 개발", "did": ["아이디어 제공 (100%)", "안드로이드 프론트엔드 개발 (100%)", "참고 자료 업로드·분류·열람"], "solved": "외부 자료는 카카오·네이버 API, 영상 자료는 유튜브 API를 활용했습니다.", "tech": ["Java (Android)", "카카오·네이버·유튜브 API"], "result": "", "imgs": [["../../images/projects/sketchers/sketchers-splash.webp", "시작 화면"]]}};
+  var O=["kiosk", "jango", "zentry", "jobkok", "literacy", "interview", "newo", "energy", "careform", "sketchers"];
+  var $=function(i){return document.getElementById(i)};
+  var k=(new URLSearchParams(location.search).get('k')||location.hash.slice(1)||'kiosk');
+  if(!D[k])k='kiosk';
+  var d=D[k],i=O.indexOf(k);
+  document.title=d.title+' — MISSION DOSSIER';
+  $('d-stage').textContent=(d.no==='SQ'?'SIDE QUEST':'STAGE '+d.no);
+  var b=$('d-badge');b.textContent=d.st;b.className='badge'+(d.st==='IN PROGRESS'?' wip':(d.st==='SIDE QUEST'||d.st==='AWARD'?' sq':''));
+  $('d-title').textContent=d.title;
+  $('d-one').textContent=d.problem.split('. ')[0].replace(/\.$/,'')+'.';
+  $('d-period').textContent=d.period;$('d-nature').textContent=d.nature;$('d-role').textContent=d.role;
+  $('d-problem').textContent=d.problem;
+  $('d-did').innerHTML=d.did.map(function(x){var a=x.split(': ');var li=document.createElement('li');if(a.length>1){var s=document.createElement('strong');s.textContent=a.shift()+': ';li.appendChild(s);li.appendChild(document.createTextNode(a.join(': ')))}else li.textContent=x;return li.outerHTML}).join('');
+  $('d-solved').textContent=d.solved;
+  $('d-tech').innerHTML=d.tech.map(function(t){var li=document.createElement('li');li.textContent=t;return li.outerHTML}).join('');
+  if(d.result){$('d-res').textContent=d.result}else{$('d-res').textContent='정량 성과는 기재하지 않았습니다. 구현 과정과 화면별 설명은 전체 사례에서 확인할 수 있습니다.'}
+  $('d-orig').href='../../projects/'+k+'.html';
+  function show(n){var im=$('d-img');im.src=d.imgs[n][0];im.alt=d.title+' — '+d.imgs[n][1];$('d-cap').textContent=d.imgs[n][1];
+    Array.prototype.forEach.call($('d-thumbs').children,function(bt,j){bt.setAttribute('aria-pressed',j===n?'true':'false')})}
+  d.imgs.forEach(function(m,n){var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label',m[1]);bt.setAttribute('aria-pressed','false');var im=document.createElement('img');im.src=m[0];im.alt='';im.width=84;im.height=54;im.loading='lazy';bt.appendChild(im);bt.addEventListener('click',function(){show(n)});$('d-thumbs').appendChild(bt)});
+  if(d.imgs.length<2)$('d-thumbs').style.display='none';
+  show(0);
+  var pv=O[(i-1+O.length)%O.length],nx=O[(i+1)%O.length];
+  $('d-prev').href='?k='+pv;$('d-next').href='?k='+nx;
+})();
+</script>
+</body></html>
