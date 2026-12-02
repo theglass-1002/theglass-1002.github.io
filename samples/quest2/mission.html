@@ -113,8 +113,14 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 .acc[open]{box-shadow:7px 7px 0 var(--line)}
 @media (max-width:767px){.stack>.blk.mypart,.stack>.blk.big,.stack>.blk.solu{grid-column:1;grid-row:auto;position:static}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.shots .main{min-height:220px}}
+/* R17 always-open sections */
+.acc{border:0;box-shadow:none!important;background:transparent;margin:0 0 56px}
+.acc>summary{cursor:default;background:none;border:0!important;border-bottom:2px solid #45618B!important;padding:0 0 12px;min-height:0;font-size:26px;line-height:1.3;font-weight:800;color:var(--ink)}
+.acc>summary::before{display:none}.acc>summary::after{color:#45618B;font-size:10px}
+.acc>summary:focus-visible{outline:none}
+.cs{padding:24px 0 0}
+@media (max-width:768px){.acc{margin-bottom:40px}.acc>summary{font-size:21px}.cs{padding:16px 0 0}}
 /* R15 */
-.acc{border:1px solid #45618B;box-shadow:none}.acc>summary{background:var(--paper);border-bottom:0;font-size:18px;min-height:52px}.acc[open]>summary{border-bottom:1px solid #45618B}.acc>summary::before{width:24px;height:24px;border:1px solid #45618B;font-size:12px}.acc>summary::after{color:#45618B;font-size:9px}
 @media (min-width:768px){.stack{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}}
 @media (max-width:767px){.stack{grid-template-columns:1fr;gap:24px}.stack>.blk.mypart{padding:16px}}
 @media (max-width:768px){.bar{padding:0 12px;height:60px}.bar a.n:not(.cur){display:none}.head h1{font-size:28px}.wrap{padding:0 12px}.blk{margin-bottom:40px}.nav3 .btn{width:100%}.shots .main{box-shadow:5px 5px 0 var(--ink);height:220px;min-height:220px;max-height:220px}.meta{display:none}.hero{padding-bottom:8px}.head h1{font-size:26px}.head{padding:12px 0 8px}.thumbs{margin-top:8px}.thumbs button{width:72px}.thumbs img{height:36px}.railbar{margin-bottom:8px}.blk.big h2{margin-bottom:8px}.blk.big p{font-size:17px}}
@@ -148,7 +154,7 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
   <section class="blk mypart"><h2>02 &middot; My part<span>제가 한 일</span></h2><ul id="d-did"></ul></section>
   <section class="blk solu"><h2>03 &middot; Solution<span>어려웠던 점과 해결 방식</span></h2><p id="d-solved"></p></section>
 </div>
-<section class="gal" id="gal" aria-labelledby="gal-t"><div class="railbar" aria-hidden="true"><span class="node"></span><span>FULL CASE STUDY</span><b id="gal-n"></b></div><h2 id="gal-t" class="gh">04 &middot; 원문 전체 <span>원본 글·이미지·영상 그대로</span></h2><div class="gtools"><button type="button" class="btn btn--ghost" id="gal-all" aria-pressed="false">EXPAND ALL</button><a class="btn btn--cyan" id="gal-orig" href="#">ORIGINAL PAGE &#9654;</a></div><div id="gal-body"></div></section>
+<section class="gal" id="gal" aria-labelledby="gal-t"><div class="railbar" aria-hidden="true"><span class="node"></span><span>FULL CASE STUDY</span><b id="gal-n"></b></div><h2 id="gal-t" class="gh">04 &middot; 원문 전체 <span>원본 글·이미지·영상 그대로</span></h2><div class="gtools"><a class="btn btn--cyan" id="gal-orig" href="#">ORIGINAL PAGE &#9654;</a></div><div id="gal-body"></div></section>
 <div class="stack">
   <section class="blk"><h2>05 &middot; Tech loadout<span>사용 기술</span></h2><ul class="chips" id="d-tech"></ul></section>
   <section class="blk card" id="d-res-wrap"><h2>06 &middot; Result<span>결과</span></h2><p id="d-res"></p><p style="margin-top:16px"><a class="btn btn--cyan" id="d-orig" href="#">FULL CASE STUDY &#9654;</a></p></section>
@@ -187,12 +193,12 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
   var GL=(GAL[k]||[]),body=$('gal-body'),total=0,all=false;
   function mk(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
   GL.forEach(function(sec,idx){
-    total++;var d=mk('details','acc');d.setAttribute('name','cs');if(idx===0)d.open=true;
+    total++;var d=mk('details','acc');d.open=true;
     var sm=mk('summary');sm.textContent=sec.t||('섹션 '+(idx+1));d.appendChild(sm);
     var bx=mk('div','cs');bx.innerHTML=sec.h;d.appendChild(bx);body.appendChild(d);
-    d.addEventListener('toggle',function(){if(d.open&&!all){Array.prototype.forEach.call(body.children,function(o){if(o!==d&&o.open)o.open=false})}});
+    sm.addEventListener('click',function(e){e.preventDefault()});
   });
-  $('gal-n').textContent=total+' TABS';
+  $('gal-n').textContent=total+' SECTIONS';
   var ab=$('gal-all');
   if(ab)ab.addEventListener('click',function(){all=!all;ab.setAttribute('aria-pressed',all?'true':'false');ab.textContent=all?'COLLAPSE ALL':'EXPAND ALL';Array.prototype.forEach.call(body.children,function(o,ii){if(all)o.removeAttribute('name');else o.setAttribute('name','cs');o.open=all?true:ii===0})});
   var og=$('gal-orig');if(og)og.href='../../projects/'+k+'.html';
