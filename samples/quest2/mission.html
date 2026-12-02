@@ -113,6 +113,190 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 .acc[open]{box-shadow:7px 7px 0 var(--line)}
 @media (max-width:767px){.stack>.blk.mypart,.stack>.blk.big,.stack>.blk.solu{grid-column:1;grid-row:auto;position:static}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.shots .main{min-height:220px}}
+/* R21 ported diagram css */
+/* ==========================================================================
+   HTML 도식 — 기획서 캡처 대신 사이트 디자인으로 다시 그린 구조도 · 흐름
+   ========================================================================== */
+.cs .sitemap, .cs .lanes, .cs .flowsteps { margin: 32px 0 56px; padding: 0; background: none; border: 0; box-shadow: none; display: block; }
+.sitemap__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; }
+@media (max-width: 760px) { .sitemap__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .sitemap__cols { grid-template-columns: 1fr; } }
+.sitemap__head, .lanes__head { margin: 0 0 10px; padding: 10px 12px; font: 700 15px/1.3 var(--body); color: var(--bg); background: var(--ink); }
+.sitemap ul, .lanes ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sitemap li { padding: 9px 12px; font-size: 14px; line-height: 1.45; color: var(--ink); background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.sitemap li.is-ai { border-color: var(--ink); background: color-mix(in srgb, var(--limec) 55%, #FFFFFF); font-weight: 700; }
+
+/* 역할별 흐름: 흰 카드 + 번호를 세로선으로 잇는 타임라인.
+   색은 페이지 배경과 같은 계열(잉크 + --pg-label 옅은 틴트)만 써서 시간대 테마가 바뀌어도 어울리게 */
+.lanes__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.lanes__col { padding: 0 0 6px; background: #FFFFFF; border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+.cs .lanes__head { margin: 0 0 6px; padding: 12px 16px; font: 400 20px/1.2 var(--pixel); color: var(--ink); background: color-mix(in srgb, var(--brick-t) 14%, #FFFFFF); border-bottom: 2px solid var(--line); }
+.lanes ol { gap: 0; padding: 6px 16px 4px; counter-reset: st; }
+.lanes li { position: relative; padding: 9px 0 12px 38px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); background: none; border: 0; counter-increment: st; }
+.lanes li::before { content: counter(st); position: absolute; left: 0; top: 7px; width: 24px; height: 24px; display: grid; place-items: center; font: 700 12px/1 var(--body); color: var(--bg); background: var(--ink); }
+.lanes li + li::after { content: ""; position: absolute; left: 11px; top: -12px; width: 2px; height: 19px; background: var(--ink); }
+.lanes li:last-child::before { color: #FFFFFF; background: var(--brick-t); }
+.lanes li small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--mute); }
+
+/* 단계 흐름: 같은 크기 칸 + 사이 화살표. 칸 색을 따로 칠하지 않는다 */
+.flowsteps ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: stretch; margin: 0; padding: 0; list-style: none; counter-reset: fs; }
+.flowsteps li { position: relative; padding: 14px 16px 16px; background: #FFFFFF; border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line); counter-increment: fs; }
+.flowsteps li::before { content: "0" counter(fs); display: block; margin-bottom: 10px; font: 400 24px/1 var(--pixel); color: var(--brick-t); }
+.flowsteps li + li::after { content: ""; position: absolute; left: -19px; top: 50%; width: 12px; height: 12px; margin-top: -6px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.flowsteps b { display: block; font-size: 16px; color: var(--ink); }
+.flowsteps span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--mute); }
+
+/* 본문 표: 둥근 연한 표 대신 사이트 카드와 같은 각진 테두리 · 잉크 머리줄 */
+.cs .table-scroll { margin: 32px 0 40px; background: #FFFFFF; border: 2px solid var(--line); border-radius: 0; box-shadow: 4px 4px 0 var(--line); }
+.cs .table-scroll thead th { padding: 11px 16px; font-size: 13px; font-weight: 700; color: var(--bg); background: var(--ink); border: 0; }
+.cs .table-scroll td { padding: 12px 16px; color: var(--mute); background: #FFFFFF; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+.cs .table-scroll tbody td:first-child { font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--brick-t) 9%, #FFFFFF); border-right: 2px solid var(--line); }
+/* .prose p 색이 헤더 글씨를 덮어 어두운 칸에 어두운 글씨가 되던 문제 */
+.cs .sitemap__head { color: var(--bg); }
+.cs .sitemap li { color: var(--ink); }
+.sitemap figcaption, .lanes figcaption, .flowsteps figcaption { margin-top: 14px; text-align: left; }
+@media (max-width: 760px) {
+  .lanes__cols, .flowsteps ol { grid-template-columns: 1fr; }
+  .flowsteps li + li::after { left: 50%; top: -17px; margin: 0 0 0 -6px; transform: rotate(90deg); }
+}
+
+/* 기기 묶음: 데스크톱 화면 위에 모바일 화면을 겹쳐 같은 페이지임을 보여 준다 */
+.cs figure.devices {
+  position: relative; margin: 32px 0 56px; padding: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px) clamp(16px, 2vw, 24px);
+  display: block; background: color-mix(in srgb, var(--acc, var(--brick-t)) 12%, #FFFFFF);
+  border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line);
+}
+.cs figure.devices img { border: 0; box-shadow: none; background: none; max-height: none; margin: 0; }
+.cs figure.devices .devices__desk { width: 78%; height: auto; }
+.cs figure.devices .devices__phone {
+  position: absolute; right: clamp(24px, 4vw, 48px); bottom: clamp(48px, 6vw, 64px); width: 22%; height: auto;
+  border: 2px solid var(--line); border-radius: 14px; background: #ffffff; box-shadow: 6px 6px 0 var(--line);
+}
+.cs figure.devices figcaption { margin-top: 12px; text-align: left; }
+
+/* 예외 사례 카드 */
+.case { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 0 12px; margin: 32px 0 56px; padding: 20px; background: #FFFFFF; border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line); }
+.case__tag { grid-column: 1 / -1; margin: 0 0 12px; font: 700 14px/1 var(--body); color: var(--brick-t); }
+.case__items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.case__items li { padding: 10px 12px; font-size: 15px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, #cf573c 10%, #FFFFFF); border-left: 4px solid #cf573c; }
+.case__arrow { margin: 0; height: 14px; background: var(--ink); clip-path: polygon(0 35%, 70% 35%, 70% 0, 100% 50%, 70% 100%, 70% 65%, 0 65%); }
+.case__result { margin: 0; padding: 12px 14px; font-size: 15px; line-height: 1.6; color: var(--mute); background: color-mix(in srgb, var(--ink) 6%, #FFFFFF); }
+.case__result b { display: block; margin-bottom: 4px; color: #a53030; }
+@media (max-width: 640px) {
+  .case { grid-template-columns: 1fr; gap: 12px; }
+  .case__arrow { width: 14px; height: 24px; justify-self: center; clip-path: polygon(35% 0, 65% 0, 65% 70%, 100% 70%, 50% 100%, 0 70%, 35% 70%); }
+}
+
+/* 상세 화면 액자 여백 (스크롤 액자를 감싸는 figure) */
+.cs figure.jk-fig { margin: 32px 0 56px; }
+.split > figure.jk-fig { margin: 0 !important; }
+
+/* 서비스 흐름 — 구직자 · AI 플랫폼 · 기업 (장고)
+   색은 장고 디자인에서 가져옴 : AI 보라 #806bfd · 구직자 파랑 #26a4ff · 기업 초록 #1dc17f */
+.cs .svcflow { --sf-ai: #9D4570; --sf-ai-soft: #FFE6E3; --sf-ai-line: #F4B8C8; --sf-seek: #2B7F85; --sf-seek-soft: #DFF4F3; --sf-biz: #C2563F; --sf-biz-soft: #FFEDE0;
+  margin: 32px 0 56px; padding: 0; background: none; border: 0; box-shadow: none; display: block; }
+.svcflow__grid { display: grid; grid-template-columns: minmax(0, .75fr) 104px minmax(0, 3fr) 104px minmax(0, .75fr); align-items: center; }
+.svcflow__actor { padding: 16px 12px; text-align: center; background: #ffffff; border: 2px solid var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--line); }
+.svcflow__actor b { display: inline-block; padding: 6px 14px; font: 700 15px/1.2 var(--body); border-radius: 999px; }
+.cs .svcflow .svcflow__actor--seeker b { color: var(--sf-seek); background: var(--sf-seek-soft); }
+.cs .svcflow .svcflow__actor--biz b { color: var(--sf-biz); background: var(--sf-biz-soft); }
+.svcflow__actor span { display: block; margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--mute); }
+.svcflow__links { display: grid; gap: 22px; padding: 0 8px; }
+.svcflow__link { --c: var(--ink); position: relative; margin: 0; padding-bottom: 12px; font: 700 13.5px/1.35 var(--body); text-align: center; color: var(--c); }
+.cs .svcflow .svcflow__links--seek .svcflow__link { --c: var(--sf-seek); color: var(--sf-seek); }
+.cs .svcflow .svcflow__links--biz .svcflow__link { --c: var(--sf-biz); color: var(--sf-biz); }
+.svcflow__link small { display: block; font-size: 12.5px; font-weight: 500; color: var(--mute); }
+.svcflow__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--c); }
+.svcflow__link::before { content: ""; position: absolute; bottom: -5px; width: 0; height: 0; border-style: solid; }
+.svcflow__link.dir-r::before { right: -2px; border-width: 6px 0 6px 9px; border-color: transparent transparent transparent var(--c); }
+.svcflow__link.dir-l::before { left: -2px; border-width: 6px 9px 6px 0; border-color: transparent var(--c) transparent transparent; }
+.svcflow__core { padding: 14px; background: #ffffff; border: 2px solid var(--line); border-radius: 16px; box-shadow: 4px 4px 0 var(--line); }
+.cs .svcflow .svcflow__title { margin: 0 0 12px; padding: 10px 14px; font: 700 15px/1.3 var(--body); color: #ffffff; background: var(--sf-ai); border-radius: 10px; }
+.cs .svcflow .svcflow__title::before { content: "✦ "; }
+.svcflow__cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+.cs .svcflow .svcflow__pipe { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs .svcflow .svcflow__pipe li, .cs .svcflow .svcflow__pipe p { position: relative; margin: 0; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; color: #4b5563; background: var(--sf-ai-soft); border: 1px solid var(--sf-ai-line); border-radius: 10px; }
+.cs .svcflow .svcflow__pipe--biz p { background: var(--sf-biz-soft); border-color: #F4B8A8; }
+.svcflow__pipe b { display: block; margin-bottom: 2px; font-size: 14.5px; color: #1f2937; }
+.svcflow__pipe li + li::after { content: ""; position: absolute; left: 22px; top: -9px; width: 2px; height: 8px; background: var(--sf-ai-line); }
+.cs .svcflow .svcflow__bridge { position: relative; margin: 0; padding: 12px 10px; font-size: 13px; font-weight: 600; line-height: 1.5; text-align: center; color: var(--sf-ai); background: #ffffff; border: 2px dashed var(--sf-ai-line); border-radius: 10px; }
+.cs .svcflow .svcflow__infra { margin: 12px 0 0; padding: 9px 12px; font-size: 13px; font-weight: 600; text-align: center; color: #6b7280; background: #f5f6f8; border-radius: 10px; }
+.svcflow figcaption { margin-top: 14px; text-align: left; }
+@media (max-width: 960px) {
+  .svcflow__grid { grid-template-columns: 1fr; gap: 0; }
+  .svcflow__links { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; }
+  .svcflow__link { padding: 0 0 0 18px; text-align: left; }
+  .svcflow__link::after { left: 6px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .svcflow__link::before { display: none; }
+  .svcflow__cols { grid-template-columns: 1fr; }
+}
+
+/* 전체 화면 캡처 — 화면은 본문 폭 전체, 설명 카드는 아래 한 줄 */
+.cs .split.split--stack { grid-template-columns: minmax(0, 1fr); }
+.cs .split.split--stack > ul { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+/* 히어로 액자: 회색 그라데이션 대신 다른 이미지 패널과 같은 옅은 포인트색 */
+.cs .fig-hero .shot-frame { padding: clamp(16px, 2.6vw, 28px); background: color-mix(in srgb, var(--acc, var(--brick-t)) 12%, #FFFFFF); border-radius: 0; }
+/* 장고 대표 화면 액자 — 장고 메인 배너와 같은 보라 → 파랑 */
+.cs .fig-hero .shot-frame.shot-frame--jango { background: linear-gradient(135deg,#9D4570,#F67C93); }
+
+/* 긴 전체 화면: 페이지를 자르지 않고 액자 안에서 스크롤 */
+.cs figure.scroll-fig { margin: 32px 0 56px; }
+.split > figure.scroll-fig { margin: 0 !important; }
+.scroll-shot {
+  max-height: min(640px, 75vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: #ffffff; border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line);
+}
+.split .scroll-shot { max-height: min(560px, 70vh); }
+.scroll-shot:focus-visible { outline: 3px solid var(--limec); outline-offset: 2px; }
+.cs figure.scroll-fig .scroll-shot img { display: block; width: 100%; height: auto; max-height: none; margin: 0; border: 0; box-shadow: none; }
+.cs figure.scroll-fig figcaption { margin-top: 14px; text-align: left; }
+
+/* 모바일에서는 긴 화면 캡처가 별도의 세로 스크롤 영역이 되면 페이지 스크롤을
+   가로챈다. 캡처를 본문 높이로 펼쳐 문서 스크롤 하나만 사용한다. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .scroll-shot,
+  .split .scroll-shot {
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    scrollbar-width: auto;
+  }
+
+  .is-zoomable {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+/* 데스크톱 화면 묶음: 위 두 장 나란히, 아래 한 장 넓게 */
+.cs .desk-row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px);
+  margin: 32px 0 56px; padding: clamp(16px, 2.6vw, 28px);
+  background: color-mix(in srgb, var(--acc, var(--brick-t)) 12%, #FFFFFF);
+  border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--line);
+}
+.cs .desk-row figure { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.cs .desk-row .desk-row__wide { grid-column: 1 / -1; }
+.cs .desk-row figure img { display: block; width: 100%; height: auto; max-height: none; border: 2px solid var(--line); }
+.cs .desk-row figcaption { margin-top: 8px; font-size: 14px; text-align: left; }
+.cs .desk-row figcaption::before { display: none; }
+@media (max-width: 560px) { .cs .desk-row { grid-template-columns: 1fr; } }
+/* 이미지를 본문 폭 그대로, 포인트는 아래 한 줄 */
+.cs .split.split--stack { grid-template-columns: 1fr; align-items: stretch; }
+.cs .split.split--stack > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .cs .split.split--stack > ul { grid-template-columns: 1fr; } }
+/* 설명 카드가 4개면 한 줄 4칸 */
+@media (min-width: 761px) { .cs .split.split--stack > ul:has(> li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 한 케이스 스터디 안에 프로젝트가 둘일 때: 파트 구분 띠와 목차 묶음 이름 */
+.cs .cs-part {
+  margin: 56px 0 32px; padding: 18px 20px;
+  background: var(--ink); color: var(--bg); border: 2px solid var(--line); box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 35%, transparent);
+}
+/* R21 mobile-safe diagrams */
+.cs figure.fig-diagram,.cs figure.scroll-fig--x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cs svg{max-width:none}
+@media (max-width:760px){.cs figure.fig-diagram svg{width:auto;min-width:720px}.cs figure.fig-diagram::before{content:'← 좌우로 밀어서 보기 →';display:block;margin:0 0 8px;font:700 13px var(--body);color:var(--brick-t);text-align:center}}
+.cs table{display:block;overflow-x:auto;white-space:normal}.cs img,.cs video{max-width:100%}
 /* R17 always-open sections */
 .acc{border:0;box-shadow:none!important;background:transparent;margin:0 0 56px}
 .acc>summary{cursor:default;background:none;border:0!important;border-bottom:1px solid #34243F!important;padding:0 0 12px;min-height:0;font-size:24px;line-height:1.35;font-weight:700;color:var(--ink)}
