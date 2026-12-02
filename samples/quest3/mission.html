@@ -378,7 +378,7 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
   document.title=d.title+' — 정유리 포트폴리오';
   var ix=$('d-idx');if(ix)ix.textContent=(d.no==='SQ'?'':d.no+' / 06');
   $('d-stage').textContent=(d.no==='SQ'?'사이드 프로젝트':d.no+'번 프로젝트');
-  var b=$('d-badge');b.textContent=(d.st==='진행 중'?'진행 중':(d.st==='CLEAR'?'완료':d.st));b.className='badge'+(d.st==='진행 중'?' wip':(d.st==='SIDE QUEST'||d.st==='AWARD'?' sq':''));
+  var b=$('d-badge');b.textContent=(d.st==='진행 중'?'진행 중':(d.st==='CLEAR'?'완료':(d.st==='SIDE QUEST'?'사이드 프로젝트':(d.st==='AWARD'?'수상':d.st))));b.className='badge'+(d.st==='진행 중'?' wip':(d.st==='SIDE QUEST'||d.st==='AWARD'?' sq':''));
   $('d-title').textContent=d.title;
   $('d-one').textContent=d.problem.split('. ')[0].replace(/\.$/,'')+'.';
   $('d-period').textContent=d.period;$('d-nature').textContent=d.nature;$('d-role').textContent=d.role;

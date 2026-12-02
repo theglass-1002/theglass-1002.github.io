@@ -454,7 +454,15 @@ body[data-theme='5'] .bar{background:#6FD0F7!important}
 .map,.tapnote,.mission{display:none!important}
 .tmap{display:block;position:relative;margin:4px 0 12px;order:2}
 .intro>div:first-child{padding-top:2px!important}.title{font-size:17px!important;line-height:1.35!important;margin:0!important}.tagline{display:none!important}.sub{font-size:13px!important;margin-top:2px!important}
-.tm-help{margin:0 0 6px;font:600 13px/1.4 var(--body);color:#34243F}
+.tm-help{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.intro .sub{display:none!important}
+.ask{inset:70px 8px auto 8px!important;background:none!important;padding:0!important;pointer-events:none;align-items:flex-start!important}
+.ask .panel{pointer-events:auto;max-width:none!important;width:100%;padding:12px 14px!important;box-shadow:0 4px 0 #34243F!important;display:flex;align-items:center;gap:10px;text-align:left!important}
+.ask h2{font-size:12px!important;margin:0!important;line-height:1.4}.ask p{display:none}.ask .row{gap:8px!important;margin-left:auto}
+.ask .btn{min-height:44px;padding:0 12px}
+.tm-me::after{content:'';position:absolute;left:50%;bottom:-2px;width:20px;height:6px;margin-left:-10px;background:rgba(36,27,53,.3);z-index:-1}
+.tm-dust{position:absolute;width:4px;height:4px;background:#FFF4E0;border:1px solid #3A2430;z-index:6;pointer-events:none;animation:tmdust .28s steps(4) forwards}
+@keyframes tmdust{to{transform:translate(var(--dx),-10px);opacity:0}}
 .tm{position:relative;width:100%;aspect-ratio:384/640;border:3px solid #34243F;box-shadow:4px 4px 0 #34243F;overflow:hidden;background:#74CF5E;touch-action:manipulation}
 .tm-cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .tm-obj{position:absolute;transform:translate(-50%,-100%);min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;z-index:5}
@@ -539,7 +547,7 @@ body:has(.dlg:not([hidden])) .tm-help{visibility:hidden}
     <div class="tm-me" aria-hidden="true"></div>
     <div class="tm-fx" aria-hidden="true"></div>
   </div>
-  <section class="dlg" id="dlg" hidden aria-live="polite" aria-label="프로젝트 정보">
+  <section class="dlg" id="dlg" hidden role="dialog" aria-modal="false" aria-labelledby="dlg-nm" aria-describedby="dlg-pr">
     <div class="dlg-por" id="dlg-por" aria-hidden="true"></div>
     <div class="dlg-tx"><b id="dlg-nm"></b><p id="dlg-pr"></p></div>
     <a class="dlg-go" id="dlg-go" href="#">자세히 보기</a>
@@ -694,7 +702,7 @@ body:has(.dlg:not([hidden])) .tm-help{visibility:hidden}
   });
   ui();
   /* 첫 방문에만 묻는다. 이미 선택했다면 자동 재생하지 않고 컨트롤 상태만 유지 */
-  if(store('bgm-on')===null){setTimeout(function(){ask.classList.add('on');var y=$('#ask-yes');y&&y.focus()},900)}
+  if(store('bgm-on')===null){setTimeout(function(){ask.classList.add('on');if(window.innerWidth>768){var y=$('#ask-yes');y&&y.focus()}else{ask.setAttribute('aria-modal','false')}},900)}
 
 })();
 </script>
@@ -832,13 +840,15 @@ body:has(.dlg:not([hidden])) .tm-help{visibility:hidden}
     }
     // trees (draw by row so lower overlap upper)
     for(y=0;y<H;y++)for(x=0;x<W;x++){if(GRID[y][x]!=='T')continue;
-      var ox=x*C+((rnd(x,y,60)*3-1)|0),oy=y*C+((rnd(x,y,61)*3-1)|0),cxx=ox+8,cyy=oy+7,rr=8,dy,dx;
-      R(ox+6,oy+12,4,5,'#7A4B2A');R(ox+6,oy+12,1,5,'#5B341C');
-      for(dy=-9;dy<=8;dy++)for(dx=-9;dx<=9;dx++){var d2=dx*dx+dy*dy;
-        if(d2<=rr*rr){var col=(d2>(rr-1.6)*(rr-1.6))?OL:t.tm;
-          if(col!==OL){if(dx+dy<-5)col=t.tl;else if(dx+dy>4)col=t.td}
-          cx.fillStyle=col;cx.fillRect(cxx+dx,cyy+dy,1,1)}}
-      R(cxx-4,cyy-4,3,2,t.tl);R(cxx+2,cyy+1,2,1,t.td);
+      var ox=x*C+((rnd(x,y,60)*3-1)|0),oy=y*C+((rnd(x,y,61)*3-1)|0),dy,dx;
+      R(ox+5,oy+12,6,5,'#7A4B2A');R(ox+5,oy+12,2,5,'#5B341C');R(ox+9,oy+12,2,5,'#9A6334');R(ox+3,oy+16,10,2,'rgba(36,27,53,.25)');
+      var lobes=[[8,8,8],[4,9,5],[12,9,5],[8,4,5]];
+      for(var pass=0;pass<2;pass++){
+        lobes.forEach(function(L){var cxx=ox+L[0],cyy=oy+L[1],rr=L[2];
+          for(dy=-rr-1;dy<=rr+1;dy++)for(dx=-rr-1;dx<=rr+1;dx++){var d2=dx*dx+dy*dy;
+            if(pass===0){if(d2<=(rr+1)*(rr+1)){cx.fillStyle=OL;cx.fillRect(cxx+dx,cyy+dy,1,1)}}
+            else if(d2<=rr*rr){var col=t.tm;if(dx+dy<-rr*.5)col=t.tl;else if(dx+dy>rr*.6)col=t.td;cx.fillStyle=col;cx.fillRect(cxx+dx,cyy+dy,1,1)}}})}
+      R(ox+5,oy+3,3,2,t.tl);R(ox+9,oy+8,2,1,t.td);R(ox+3,oy+8,2,1,t.tl);
     }
     // signs (S) and lone decor (P)
     for(y=0;y<H;y++)for(x=0;x<W;x++){var cc=GRID[y][x],sx=x*C,sy=y*C;
@@ -857,10 +867,11 @@ body:has(.dlg:not([hidden])) .tm-help{visibility:hidden}
   }
   var pos={x:5,y:8},timer=null,walking=false,face=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function place(){me.style.left=((pos.x+.5)/W*100)+'%';me.style.top=((pos.y+1)/H*100)+'%';me.style.zIndex=String(6+pos.y)}
+  function dust(){var ps=[[-8,0],[8,0],[-4,3],[4,3]];ps.forEach(function(d){var e=document.createElement('i');e.className='tm-dust';e.style.left='calc('+((pos.x+.5)/W*100)+'% + '+d[0]+'px)';e.style.top='calc('+((pos.y+1)/H*100)+'% + '+(d[1]-4)+'px)';e.style.setProperty('--dx',(d[0]*1.5)+'px');tm.appendChild(e);setTimeout(function(){e.remove()},320)})}
   function walk(path,done){
     clearTimeout(timer);walking=true;var i=0,fr=0;
     (function step(){
-      if(i>=path.length){walking=false;me.classList.remove('w1');if(done)done();return}
+      if(i>=path.length){walking=false;me.classList.remove('w1');if(!reduce)dust();if(done)done();return}
       var n=path[i++];if(n[0]<pos.x)face=true;else if(n[0]>pos.x)face=false;
       pos.x=n[0];pos.y=n[1];fr^=1;me.classList.toggle('f',face);me.classList.toggle('w1',!!fr);place();
       timer=setTimeout(step,reduce?0:130);
@@ -877,7 +888,7 @@ body:has(.dlg:not([hidden])) .tm-help{visibility:hidden}
     cur=i;var k=KEYS[i],d=DATA[k],L=lang();
     dnm.textContent=d[L];dpr.textContent='문제: '+d[2+L];if(L)dpr.textContent='Problem: '+d[3];
     dgo.href='mission.html?k='+k;dgo.textContent=L?'View details':'자세히 보기';
-    dpor.innerHTML=SPR[i];dlg.hidden=false;
+    dpor.innerHTML=SPR[i];dlg.hidden=false;dlg.removeAttribute('aria-hidden');
     objsEl.forEach(function(o){o.classList.toggle('is-on',+o.dataset.i===i)});
     setTheme(i);
   }
