@@ -17,8 +17,8 @@
   $('d-did').innerHTML=d.did.map(function(x){var a=x.split(': ');var li=document.createElement('li');if(a.length>1){var s=document.createElement('strong');s.textContent=a.shift()+': ';li.appendChild(s);li.appendChild(document.createTextNode(a.join(': ')))}else li.textContent=x;return li.outerHTML}).join('');
   $('d-solved').textContent=d.solved;var SH={"kiosk": "음성이 끊겨도 터치로 주문을 이어가도록 처리", "jango": "장애 유형별로 면접 방식과 화면 지원 분리", "zentry": "여러 환자의 심박·호흡을 한 화면에서 실시간 확인", "jobkok": "작성한 이력서를 바로 모의면접으로 연결", "literacy": "학생 학습과 교사 진단 화면을 역할별로 분리", "interview": "처음 이용해도 안내만 따라 면접을 마치는 화면"};$('summary-problem').textContent=SH[k]||d.problem;$('summary-solved').textContent=d.solved;if(!d.solved){$('summary-solved').parentNode.hidden=true}
   $('d-tech').innerHTML=d.tech.map(function(t){var li=document.createElement('li');li.textContent=t;return li.outerHTML}).join('');
-  if(d.result){$('d-res').textContent=d.result}else{$('d-res').textContent='정량 성과는 기재하지 않았습니다. 구현 과정과 화면별 설명은 전체 사례에서 확인할 수 있습니다.'}
-  $('d-orig').href='../../projects/'+k+'.html';
+  if(d.result){$('d-res').textContent=d.result}else{var rw=$('d-res-wrap');if(rw)rw.style.display='none'}
+  $('d-orig').href='projects/'+k+'.html';
   function show(n){var im=$('d-img');im.src=d.imgs[n][0];im.alt=d.title+' — '+d.imgs[n][1];$('d-cap').textContent=d.imgs[n][1];
     Array.prototype.forEach.call($('d-thumbs').children,function(bt,j){bt.setAttribute('aria-pressed',j===n?'true':'false')})}
   d.imgs.forEach(function(m,n){var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label',m[1]);bt.setAttribute('aria-pressed','false');var im=document.createElement('img');im.src=m[0];im.alt='';im.width=84;im.height=54;im.loading='lazy';bt.appendChild(im);bt.addEventListener('click',function(){show(n)});$('d-thumbs').appendChild(bt)});
@@ -27,15 +27,14 @@
   var GL=(GAL[k]||[]),body=$('gal-body'),total=0,all=false;
   function mk(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
   GL.forEach(function(sec,idx){
-    total++;var d=mk('details','acc');d.open=true;
+    total++;var d=mk('details','acc');d.open=idx===0;d.setAttribute('name','cs');
     var sm=mk('summary');sm.textContent=sec.t||('섹션 '+(idx+1));d.appendChild(sm);
     var bx=mk('div','cs');bx.innerHTML=sec.h;d.appendChild(bx);body.appendChild(d);
-    sm.addEventListener('click',function(e){e.preventDefault()});
   });
   $('gal-n').textContent=total+'개 섹션';
   var ab=$('gal-all');
-  if(ab)ab.addEventListener('click',function(){all=!all;ab.setAttribute('aria-pressed',all?'true':'false');ab.textContent=all?'COLLAPSE ALL':'EXPAND ALL';Array.prototype.forEach.call(body.children,function(o,ii){if(all)o.removeAttribute('name');else o.setAttribute('name','cs');o.open=all?true:ii===0})});
-  var og=$('gal-orig');if(og)og.href='../../projects/'+k+'.html';
+  if(ab)ab.addEventListener('click',function(){all=!all;ab.setAttribute('aria-pressed',all?'true':'false');ab.textContent=all?'전체 접기':'전체 펼치기';Array.prototype.forEach.call(body.children,function(o,ii){if(all)o.removeAttribute('name');else o.setAttribute('name','cs');o.open=all?true:ii===0})});
+  var og=$('gal-orig');if(og)og.href='projects/'+k+'.html';
   Array.prototype.forEach.call(body.querySelectorAll('.cs img'),function(im){im.loading='lazy';im.decoding='async';var p=im.closest('.scroll-shot');if(p)return;im.addEventListener('click',function(){var dd=$('lb');$('lb-img').src=im.currentSrc||im.src;$('lb-img').alt=im.alt;var fc=im.closest('figure');$('lb-cap').textContent=fc&&fc.querySelector('figcaption')?fc.querySelector('figcaption').textContent:'';if(dd.showModal)dd.showModal();else dd.setAttribute('open','')})});
   Array.prototype.forEach.call(body.querySelectorAll('video'),function(v){v.preload='none';v.muted=true;v.setAttribute('playsinline','');v.controls=true});
   if(!total)$('gal').style.display='none';

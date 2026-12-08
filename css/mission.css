@@ -348,3 +348,8 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 .case-summary-list dt{color:#7B5B78;font-size:12px;font-weight:900;line-height:1.5}
 .case-summary-list dd{margin:0;color:#34243F;font-size:15px;line-height:1.55}
 @media (max-width:479px){.case-summary{margin:14px 0 20px;padding:12px}.case-summary-list>div{grid-template-columns:1fr;gap:3px;padding:9px}}
+
+/* 대표 이미지: 고정 높이 제거, 실제 비율 따름 */
+.shots .main{height:auto;min-height:0;max-height:none;padding:8px;background:linear-gradient(135deg,var(--bg2),var(--paper))}
+.shots .main img{width:auto;max-width:100%;height:auto;max-height:560px}
+.gtools .btn{min-height:44px}
