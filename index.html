@@ -1,293 +1,292 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>정유리 — Frontend Developer</title>
-  <meta name="description" content="정유리 프론트엔드 개발자 포트폴리오. 잡콕, 장고, 면접왕, 문해력 탐험대, 젠트리 등 AI 채용·교육 서비스와 반려동물 헬스케어 플랫폼 화면 개발.">
-
-  <link rel="canonical" href="https://theglass-1002.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="정유리 · Frontend Developer">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="정유리 — Frontend Developer 포트폴리오">
-  <meta property="og:description" content="정유리 프론트엔드 개발자 포트폴리오. 잡콕, 장고, 면접왕, 문해력 탐험대, 젠트리 등 AI 채용·교육 서비스와 반려동물 헬스케어 플랫폼 화면 개발.">
-  <meta property="og:url" content="https://theglass-1002.github.io/">
-  <meta property="og:image" content="https://theglass-1002.github.io/images/projects/zentry/zentry-device-hero.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&amp;display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261103a">
-  <link rel="stylesheet" href="css/dusk.css?v=20261208a">
-  <link rel="stylesheet" href="css/flair.css?v=20261016a">
-  <script src="js/time.js?v=20261014g"></script>
-  <script>/* 영어로 열릴 때 한국어가 먼저 비치지 않도록 — site.js 가 번역을 끝내면 해제한다 */
-  (function(){try{var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('portfolio-lang');if(l==='en'){var d=document.documentElement;d.lang='en';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},2500)}}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YURI'S FRONTEND QUEST — 정유리 프론트엔드 포트폴리오</title>
+<meta name="description" content="정유리 프론트엔드 개발자 포트폴리오 (월드맵). AI 서비스 · 실시간 모니터링 · 접근성 중심 제품.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/quest3.css?v=49">
 </head>
-<body class="dusk home">
-  <a class="skip-link" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
-
-  <header class="site-header">
-    <div class="wrap wrap--stage site-header__inner">
-      <a class="brand" href="index.html"><b data-en="Yuri Jung" style="font-weight:400">정유리</b> <span>frontend</span></a>
-      <button class="lang-toggle" type="button" role="switch" aria-checked="false" data-lang-toggle aria-label="영문 버전 · English version">
-        <span class="lang-toggle__thumb" aria-hidden="true"></span>
-        <span class="lang-toggle__opt" aria-hidden="true">KO</span>
-        <span class="lang-toggle__opt" aria-hidden="true">EN</span>
-      </button>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-        <span class="sr-only" data-en="Open menu">메뉴 열기</span>
-      </button>
-      <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
-        <ul class="nav__list">
-          <li><a href="#work">work</a></li>
-          <li><a href="#about">about</a></li>
-          <li><a href="#career">career</a></li>
-          <li><a href="#contact">contact</a></li>
-        </ul>
-      </nav>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
+<header class="bar">
+  <a class="brand" href="#top">YURI'S QUEST</a>
+  <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기" data-en-label="Open menu"><span aria-hidden="true">&#9776;</span></button>
+  <nav class="site-menu" id="site-menu" aria-label="주요 메뉴" data-en-label="Main menu">
+  <a class="nav cur" href="#top" aria-current="page">프로젝트</a><a class="nav" href="#about">소개</a><a class="nav" href="#build" data-en="Build">사이트 제작</a><a class="nav" href="#side">사이드</a><a class="nav" href="#log">경력</a><a class="nav" href="#save">연락</a>
+  <div class="bgm" id="bgm" role="group" aria-label="배경음악 컨트롤" data-en-label="Background music controls">
+  <button type="button" id="bgm-play" aria-pressed="false" aria-label="배경음악 재생" title="BGM">&#9835;</button>
+  <span class="t" id="bgm-t" aria-live="polite">BGM OFF</span>
+  <button type="button" id="bgm-mute" aria-pressed="false" aria-label="음소거" title="MUTE">&#9724;</button>
+  <label class="sr-only" for="bgm-vol">음량</label>
+  <input type="range" id="bgm-vol" min="0" max="100" value="16" aria-valuetext="16%">
+</div>
+  <a class="avatar" href="#ch-t" aria-label="CHARACTER 소개로 이동"><svg viewBox="0 2 32 31" shape-rendering="crispEdges" aria-hidden="true" focusable="false" class="yuri32"><rect fill="#4A2E3A" x="13" y="2" width="6" height="1"/><rect fill="#4A2E3A" x="11" y="3" width="2" height="1"/><rect fill="#8A5A44" x="13" y="3" width="6" height="1"/><rect fill="#4A2E3A" x="19" y="3" width="2" height="1"/><rect fill="#4A2E3A" x="9" y="4" width="2" height="1"/><rect fill="#8A5A44" x="11" y="4" width="2" height="1"/><rect fill="#C08A62" x="13" y="4" width="3" height="1"/><rect fill="#8A5A44" x="16" y="4" width="5" height="1"/><rect fill="#4A2E3A" x="21" y="4" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="5" width="2" height="1"/><rect fill="#8A5A44" x="10" y="5" width="1" height="1"/><rect fill="#C08A62" x="11" y="5" width="3" height="1"/><rect fill="#8A5A44" x="14" y="5" width="4" height="1"/><rect fill="#FFE673" x="18" y="5" width="4" height="1"/><rect fill="#4A2E3A" x="22" y="5" width="2" height="1"/><rect fill="#4A2E3A" x="7" y="6" width="2" height="1"/><rect fill="#8A5A44" x="9" y="6" width="1" height="1"/><rect fill="#C08A62" x="10" y="6" width="2" height="1"/><rect fill="#8A5A44" x="12" y="6" width="8" height="1"/><rect fill="#FFE673" x="20" y="6" width="1" height="1"/><rect fill="#8A5A44" x="21" y="6" width="2" height="1"/><rect fill="#4A2E3A" x="23" y="6" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="7" width="2" height="1"/><rect fill="#8A5A44" x="8" y="7" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="7" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="8" width="2" height="1"/><rect fill="#8A5A44" x="8" y="8" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="8" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="9" width="2" height="1"/><rect fill="#8A5A44" x="8" y="9" width="5" height="1"/><rect fill="#4A2E3A" x="13" y="9" width="6" height="1"/><rect fill="#8A5A44" x="19" y="9" width="5" height="1"/><rect fill="#4A2E3A" x="24" y="9" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="8" y="10" width="1" height="1"/><rect fill="#8A5A44" x="9" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="11" y="10" width="10" height="1"/><rect fill="#8A5A44" x="21" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="23" y="10" width="1" height="1"/><rect fill="#4A2E3A" x="24" y="10" width="2" height="1"/><rect fill="#4A2E3A" x="7" y="11" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="11" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="11" width="1" height="1"/><rect fill="#4A2E3A" x="7" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="12" width="3" height="1"/><rect fill="#2B1E33" x="11" y="12" width="1" height="1"/><rect fill="#FFFFEB" x="12" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="13" y="12" width="6" height="1"/><rect fill="#2B1E33" x="19" y="12" width="1" height="1"/><rect fill="#FFFFEB" x="20" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="21" y="12" width="3" height="1"/><rect fill="#4A2E3A" x="24" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="13" width="3" height="1"/><rect fill="#2B1E33" x="11" y="13" width="2" height="1"/><rect fill="#FFD9C9" x="13" y="13" width="6" height="1"/><rect fill="#2B1E33" x="19" y="13" width="2" height="1"/><rect fill="#FFD9C9" x="21" y="13" width="3" height="1"/><rect fill="#FFD9C9" x="8" y="14" width="16" height="1"/><rect fill="#FF8FA8" x="9" y="15" width="2" height="1"/><rect fill="#FFD9C9" x="11" y="15" width="10" height="1"/><rect fill="#FF8FA8" x="21" y="15" width="2" height="1"/><rect fill="#FFD9C9" x="9" y="16" width="6" height="1"/><rect fill="#4A2E3A" x="15" y="16" width="2" height="1"/><rect fill="#FFD9C9" x="17" y="16" width="6" height="1"/><rect fill="#FFD9C9" x="10" y="17" width="12" height="1"/><rect fill="#4A2E3A" x="11" y="18" width="3" height="1"/><rect fill="#FFD9C9" x="14" y="18" width="4" height="1"/><rect fill="#4A2E3A" x="18" y="18" width="3" height="1"/><rect fill="#4A2E3A" x="10" y="19" width="3" height="1"/><rect fill="#8EDDD3" x="13" y="19" width="6" height="1"/><rect fill="#4A2E3A" x="19" y="19" width="3" height="1"/><rect fill="#4A2E3A" x="9" y="20" width="2" height="1"/><rect fill="#8EDDD3" x="11" y="20" width="10" height="1"/><rect fill="#4A2E3A" x="21" y="20" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="21" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="21" width="12" height="1"/><rect fill="#4A2E3A" x="22" y="21" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="22" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="22" width="12" height="1"/><rect fill="#4A2E3A" x="22" y="22" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="23" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="12" y="23" width="8" height="1"/><rect fill="#8EDDD3" x="20" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="22" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="24" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="24" width="3" height="1"/><rect fill="#5E7185" x="13" y="24" width="6" height="1"/><rect fill="#8EDDD3" x="19" y="24" width="3" height="1"/><rect fill="#4A2E3A" x="22" y="24" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="25" width="2" height="1"/><rect fill="#63B7AE" x="10" y="25" width="2" height="1"/><rect fill="#4A2E3A" x="12" y="25" width="8" height="1"/><rect fill="#8EDDD3" x="20" y="25" width="1" height="1"/><rect fill="#4A2E3A" x="21" y="25" width="3" height="1"/><rect fill="#4A2E3A" x="8" y="26" width="1" height="1"/><rect fill="#4A2E3A" x="10" y="26" width="12" height="1"/><rect fill="#4A2E3A" x="23" y="26" width="1" height="1"/><rect fill="#4A2E3A" x="10" y="27" width="12" height="1"/><rect fill="#4A2E3A" x="10" y="28" width="2" height="1"/><rect fill="#5E7185" x="12" y="28" width="2" height="1"/><rect fill="#4A2E3A" x="14" y="28" width="4" height="1"/><rect fill="#5E7185" x="18" y="28" width="2" height="1"/><rect fill="#4A2E3A" x="20" y="28" width="2" height="1"/><rect fill="#5E7185" x="11" y="29" width="10" height="1"/><rect fill="#4A2E3A" x="10" y="30" width="5" height="1"/><rect fill="#4A2E3A" x="17" y="30" width="5" height="1"/><rect fill="#FFE673" x="9" y="31" width="6" height="1"/><rect fill="#FFE673" x="17" y="31" width="6" height="1"/><rect fill="#FFE673" x="9" y="32" width="6" height="1"/><rect fill="#FFE673" x="17" y="32" width="6" height="1"/></svg></a>
+  <button class="lang" type="button" id="lang" aria-label="영문 버전 · English version">KO / EN</button>
+  </nav>
+</header>
+<main id="main">
+<div class="world" id="top">
+  <div class="intro">
+    <div>
+      <p class="label">frontend developer &middot; portfolio 2026</p>
+      <h1 class="title" id="h1">YURI'S <b>FRONTEND</b> QUEST</h1>
+      <p class="sub"><em>정유리</em> &middot; FRONTEND DEVELOPER &middot; AI &middot; ACCESSIBILITY &middot; REAL-TIME UI</p>
+      <p class="tagline" data-en="Turning complex features into easy screens">복잡한 기능을 쓰이기 쉬운 화면으로</p>
+      <p class="hint"><span class="h-mouse">프로젝트를 선택해 보세요 &middot; 방향키로 이동</span><span class="h-touch">TAP TO SELECT &middot; TAP AGAIN TO OPEN</span></p>
     </div>
-  </header>
-
-  <div class="sky">
-    <div class="weather" aria-hidden="true"></div>
-    <div class="orb-glow" aria-hidden="true"></div>
-    <div class="orb" aria-hidden="true"></div>
-    <div class="flair" aria-hidden="true"><span class="spark" style="left:8%;top:9%"></span><span class="spark" style="left:47%;top:7%"></span><span class="spark" style="left:30%;top:24%"></span><span class="spark" style="left:57%;top:46%"></span><span class="spark" style="left:93%;top:38%"></span><span class="spark" style="left:3%;top:56%"></span><span class="balloon balloon--a"></span><span class="balloon balloon--b"></span><span class="blimp"></span><span class="birds"><i></i><i></i><i></i></span><span class="shoot"></span><span class="shoot shoot--2"></span></div>
-    <div class="clouds" aria-hidden="true"><span class="cloud cloud--a"><i></i><i></i></span><span class="cloud cloud--b"><i></i><i></i></span><span class="cloud cloud--c"><i></i><i></i></span><span class="cloud cloud--d"><i></i><i></i></span></div>
-    <div class="fall" aria-hidden="true"></div>
-    <p class="clock"><span class="clock__time" data-clock-time>--:--</span><span class="clock__label" data-clock-label aria-live="polite">sunset</span><span class="clock__weather" aria-hidden="false"><span aria-hidden="true">seoul · </span><span data-clock-weather></span></span><button type="button" data-time-cycle data-en="Change sky">하늘 바꾸기</button></p>
-    <div class="stars" aria-hidden="true"><i style="left:6%;top:12%"></i><i style="left:14%;top:30%"></i><i style="left:22%;top:8%"></i><i style="left:31%;top:22%"></i><i style="left:40%;top:6%"></i><i style="left:47%;top:34%"></i><i style="left:55%;top:14%"></i><i style="left:63%;top:28%"></i><i style="left:70%;top:9%"></i><i style="left:77%;top:20%"></i><i style="left:84%;top:5%"></i><i style="left:91%;top:26%"></i></div>
-    <div class="wrap">
-      <section class="title" aria-labelledby="t">
-        <div>
-          <p class="logo">frontend developer · portfolio 2026</p>
-          <h1 id="t" data-en="Turning complex features into easy screens">복잡한 기능을 쓰이기 쉬운 화면으로</h1>
-          <p class="lead" data-en="I&#x27;m Yuri Jung, a frontend developer who has built products for AI services, real-time monitoring, and accessibility.">AI 서비스 · 실시간 모니터링 · 접근성 중심 제품을 개발해 온 프론트엔드 개발자 정유리</p>
-        </div>
-      </section>
-
-      <section class="select" aria-labelledby="sel">
-        <div class="pbox menu">
-          <p class="head" id="sel">▶ select stage</p>
-          <ol class="stages">
-          <li class="stage"><a href="projects/kiosk.html" data-k="kiosk"><span><span class="no">stage 1</span><h2 data-en="Holographic AI Kiosk">홀로그램 AI 키오스크</h2><p data-en="Ordering continues by touch even when voice fails.">음성이 끊겨도 터치로 주문을 이어가도록 처리</p></span><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></a></li>
-          <li class="stage"><a href="projects/jango.html" data-k="jango"><span><span class="no">stage 2</span><h2 data-en="Jango">장고</h2><p data-en="Interview format and support change with the type of disability.">장애 유형별로 면접 방식과 화면 지원 분리</p></span><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></a></li>
-          <li class="stage"><a href="projects/jobkok.html" data-k="jobkok"><span><span class="no">stage 3</span><h2 data-en="Jobkok">잡콕</h2><p data-en="Your résumé goes straight into a mock interview.">작성한 이력서를 바로 모의면접으로 연결</p></span><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></a></li>
-          <li class="stage"><a href="projects/zentry.html" data-k="zentry"><span><span class="no">stage 4</span><h2 data-en="Zentry · Doolittle">젠트리 · 두리틀</h2><p data-en="Several patients&#x27; heart rates on one screen.">여러 환자의 심박을 한 화면에서 모니터링</p></span><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></a></li>
-          </ol>
-          <div class="all"><a class="pbtn pbtn--ghost" href="#work"><span data-en="See all stages">스테이지 전체 보기</span> ▼</a></div>
-        </div>
-        <figure class="monitor">
-          <div class="screen">
-            <div class="tgrid" data-k="home">
-              <a href="projects/kiosk.html"><figure><img src="images/projects/kiosk/hero.webp" width="1462" height="2600" alt="홀로그램 AI 키오스크 화면" data-en-alt="Holographic AI Kiosk screen" loading="lazy"><figcaption>stage 1</figcaption></figure></a>
-              <a href="projects/jango.html"><figure><img src="images/projects/jango/jango-main-cropped.webp" width="1600" height="1000" alt="장고 화면" data-en-alt="Jango screen" loading="lazy"><figcaption>stage 2</figcaption></figure></a>
-              <a href="projects/jobkok.html"><figure><img src="images/projects/jobkok/jobkok-main-cropped.webp" width="1600" height="1075" alt="잡콕 화면" data-en-alt="Jobkok screen" loading="lazy"><figcaption>stage 3</figcaption></figure></a>
-              <a href="projects/zentry.html"><figure><img src="images/projects/zentry/zentry-device-hero.webp" width="1600" height="1067" alt="두리틀 밴드를 찬 반려견 사진" data-en-alt="Dog wearing a Doolittle band" loading="lazy"><figcaption>stage 4</figcaption></figure></a>
-            </div>
-            <img class="is-on" data-k="kiosk" src="images/projects/kiosk/hero.webp" width="1462" height="2600" alt="" fetchpriority="high">
-            <img data-k="jango" src="images/projects/jango/jango-main-cropped.webp" width="1600" height="1000" alt="" loading="lazy">
-            <img data-k="jobkok" src="images/projects/jobkok/jobkok-main-cropped.webp" width="1600" height="1075" alt="" loading="lazy">
-            <img data-k="zentry" src="images/projects/zentry/zentry-device-hero.webp" width="1600" height="1067" alt="" loading="lazy">
-          </div>
-          <figcaption aria-hidden="true"><span class="ch">ch.1 kiosk</span><span class="led">power</span></figcaption>
-        </figure>
-      </section>
-    </div>
-    <div class="skyline" aria-hidden="true">
-      <span class="layer layer--far"></span><span class="lights lights--far"></span>
-      <span class="layer layer--mid"></span><span class="lights lights--mid"></span>
-      <span class="layer layer--near"></span><span class="lights lights--near"></span>
-      <span class="trees trees--base"></span><span class="trees trees--hi"></span><span class="trees trees--trunk"></span><span class="snowline"></span>
-    </div>
+  <aside class="hud" aria-labelledby="ch-t">
+      <div class="hudtop"><img class="ph" src="images/profile/jung-yuri.webp" width="64" height="64" alt="정유리 프로필 사진" data-en-alt="Profile photo of Yuri Jung"><div>
+    <p class="label">소개</p>
+    <h2 id="ch-t" data-en="Yuri Jung">정유리</h2>
+    <p class="meta">Frontend Developer · <span data-en="3 yrs 10 mos">약 3년 10개월</span></p></div></div>
+    <ul class="slots" aria-label="핵심 역량" data-en-label="Core strengths">
+      <li class="slot"><button type="button" aria-describedby="t1" style="--c:var(--cyan)"><i></i><span data-en="AI services">AI 서비스</span></button><div class="tip" id="t1" role="tooltip" data-en="Gemini API voice ordering that keeps going by touch when voice fails.">Gemini API 음성 주문. 음성이 끊겨도 터치로 이어지게 설계합니다.</div></li>
+      <li class="slot"><button type="button" aria-describedby="t2" style="--c:var(--green)"><i></i><span data-en="Accessibility">접근성</span></button><div class="tip" id="t2" role="tooltip" data-en="Screens that a first-time user can follow without getting lost.">처음 사용하는 사람도 헤매지 않는 화면 흐름을 설계합니다.</div></li>
+      <li class="slot"><button type="button" aria-describedby="t3" style="--c:var(--amber)"><i></i><span data-en="Real-time UI">실시간 화면</span></button><div class="tip" id="t3" role="tooltip" data-en="Several patients' heart rates on one screen (Flutter · TCP).">여러 환자의 심박·호흡을 한 화면에 모아 보여줍니다 (Flutter · TCP).</div></li>
+      <li class="slot"><button type="button" aria-describedby="t4" style="--c:var(--pink)"><i></i><span data-en="Responsive UI">반응형 UI</span></button><div class="tip" id="t4" role="tooltip" data-en="Layouts that hold up from phone to desktop.">모바일부터 데스크톱까지 무너지지 않는 화면을 만듭니다.</div></li>
+    </ul>
+  </aside>
+  </div>
+  <p class="tapnote" aria-hidden="true">프로젝트를 눌러 보세요</p>
+  <div class="map" role="group" aria-label="STAGE MAP · 프로젝트 선택" data-en-label="Stage map">
+    <div class="mland" aria-hidden="true"></div><svg class="mpath" viewBox="0 0 390 1010" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-linejoin="round" shape-rendering="crispEdges"><path d="M105 230 L285 360 L105 490 L285 620 L105 750 L285 880" stroke="#8A5A2B" stroke-width="34"/><path d="M105 230 L285 360 L105 490 L285 620 L105 750 L285 880" stroke="#F3D9A0" stroke-width="26"/><path d="M105 230 L285 360 L105 490 L285 620 L105 750 L285 880" stroke="#E8C888" stroke-width="26" stroke-dasharray="6 14"/></g></svg><svg class="paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="rd0" d="M10,62 C12.8,57.0 21.3,32.0 27,32 C32.7,32.0 38.5,62.0 44,62 C49.5,62.0 54.7,32.0 60,32 C65.3,32.0 70.8,61.7 76,62 C81.2,62.3 88.5,38.7 91,34"/><path class="rd1" d="M10,62 C12.8,57.0 21.3,32.0 27,32 C32.7,32.0 38.5,62.0 44,62 C49.5,62.0 54.7,32.0 60,32 C65.3,32.0 70.8,61.7 76,62 C81.2,62.3 88.5,38.7 91,34"/></svg>
+    <span class="sun" aria-hidden="true"></span><span class="stars prop" aria-hidden="true" style="left:30px;top:24px"></span><span class="prop ant" aria-hidden="true"></span><span class="prop lamp" aria-hidden="true"></span><span class="prop pot" aria-hidden="true" style="left:3%"></span><span class="prop pot" aria-hidden="true" style="left:52%"></span><span class="prop pot" aria-hidden="true" style="right:3%"></span><span class="cloud" aria-hidden="true" style="left:12%;top:14%;width:96px"></span><span class="cloud" aria-hidden="true" style="left:62%;top:8%;width:72px"></span>
+    <div class="hero-char" aria-hidden="true"><svg viewBox="0 2 32 31" shape-rendering="crispEdges" aria-hidden="true" focusable="false" class="yuri32"><rect fill="#4A2E3A" x="13" y="2" width="6" height="1"/><rect fill="#4A2E3A" x="11" y="3" width="2" height="1"/><rect fill="#8A5A44" x="13" y="3" width="6" height="1"/><rect fill="#4A2E3A" x="19" y="3" width="2" height="1"/><rect fill="#4A2E3A" x="9" y="4" width="2" height="1"/><rect fill="#8A5A44" x="11" y="4" width="2" height="1"/><rect fill="#C08A62" x="13" y="4" width="3" height="1"/><rect fill="#8A5A44" x="16" y="4" width="5" height="1"/><rect fill="#4A2E3A" x="21" y="4" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="5" width="2" height="1"/><rect fill="#8A5A44" x="10" y="5" width="1" height="1"/><rect fill="#C08A62" x="11" y="5" width="3" height="1"/><rect fill="#8A5A44" x="14" y="5" width="4" height="1"/><rect fill="#FFE673" x="18" y="5" width="4" height="1"/><rect fill="#4A2E3A" x="22" y="5" width="2" height="1"/><rect fill="#4A2E3A" x="7" y="6" width="2" height="1"/><rect fill="#8A5A44" x="9" y="6" width="1" height="1"/><rect fill="#C08A62" x="10" y="6" width="2" height="1"/><rect fill="#8A5A44" x="12" y="6" width="8" height="1"/><rect fill="#FFE673" x="20" y="6" width="1" height="1"/><rect fill="#8A5A44" x="21" y="6" width="2" height="1"/><rect fill="#4A2E3A" x="23" y="6" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="7" width="2" height="1"/><rect fill="#8A5A44" x="8" y="7" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="7" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="8" width="2" height="1"/><rect fill="#8A5A44" x="8" y="8" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="8" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="9" width="2" height="1"/><rect fill="#8A5A44" x="8" y="9" width="5" height="1"/><rect fill="#4A2E3A" x="13" y="9" width="6" height="1"/><rect fill="#8A5A44" x="19" y="9" width="5" height="1"/><rect fill="#4A2E3A" x="24" y="9" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="8" y="10" width="1" height="1"/><rect fill="#8A5A44" x="9" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="11" y="10" width="10" height="1"/><rect fill="#8A5A44" x="21" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="23" y="10" width="1" height="1"/><rect fill="#4A2E3A" x="24" y="10" width="2" height="1"/><rect fill="#4A2E3A" x="7" y="11" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="11" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="11" width="1" height="1"/><rect fill="#4A2E3A" x="7" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="12" width="3" height="1"/><rect fill="#2B1E33" x="11" y="12" width="1" height="1"/><rect fill="#FFFFEB" x="12" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="13" y="12" width="6" height="1"/><rect fill="#2B1E33" x="19" y="12" width="1" height="1"/><rect fill="#FFFFEB" x="20" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="21" y="12" width="3" height="1"/><rect fill="#4A2E3A" x="24" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="13" width="3" height="1"/><rect fill="#2B1E33" x="11" y="13" width="2" height="1"/><rect fill="#FFD9C9" x="13" y="13" width="6" height="1"/><rect fill="#2B1E33" x="19" y="13" width="2" height="1"/><rect fill="#FFD9C9" x="21" y="13" width="3" height="1"/><rect fill="#FFD9C9" x="8" y="14" width="16" height="1"/><rect fill="#FF8FA8" x="9" y="15" width="2" height="1"/><rect fill="#FFD9C9" x="11" y="15" width="10" height="1"/><rect fill="#FF8FA8" x="21" y="15" width="2" height="1"/><rect fill="#FFD9C9" x="9" y="16" width="6" height="1"/><rect fill="#4A2E3A" x="15" y="16" width="2" height="1"/><rect fill="#FFD9C9" x="17" y="16" width="6" height="1"/><rect fill="#FFD9C9" x="10" y="17" width="12" height="1"/><rect fill="#4A2E3A" x="11" y="18" width="3" height="1"/><rect fill="#FFD9C9" x="14" y="18" width="4" height="1"/><rect fill="#4A2E3A" x="18" y="18" width="3" height="1"/><rect fill="#4A2E3A" x="10" y="19" width="3" height="1"/><rect fill="#8EDDD3" x="13" y="19" width="6" height="1"/><rect fill="#4A2E3A" x="19" y="19" width="3" height="1"/><rect fill="#4A2E3A" x="9" y="20" width="2" height="1"/><rect fill="#8EDDD3" x="11" y="20" width="10" height="1"/><rect fill="#4A2E3A" x="21" y="20" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="21" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="21" width="12" height="1"/><rect fill="#4A2E3A" x="22" y="21" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="22" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="22" width="12" height="1"/><rect fill="#4A2E3A" x="22" y="22" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="23" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="12" y="23" width="8" height="1"/><rect fill="#8EDDD3" x="20" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="22" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="24" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="24" width="3" height="1"/><rect fill="#5E7185" x="13" y="24" width="6" height="1"/><rect fill="#8EDDD3" x="19" y="24" width="3" height="1"/><rect fill="#4A2E3A" x="22" y="24" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="25" width="2" height="1"/><rect fill="#63B7AE" x="10" y="25" width="2" height="1"/><rect fill="#4A2E3A" x="12" y="25" width="8" height="1"/><rect fill="#8EDDD3" x="20" y="25" width="1" height="1"/><rect fill="#4A2E3A" x="21" y="25" width="3" height="1"/><rect fill="#4A2E3A" x="8" y="26" width="1" height="1"/><rect fill="#4A2E3A" x="10" y="26" width="12" height="1"/><rect fill="#4A2E3A" x="23" y="26" width="1" height="1"/><rect fill="#4A2E3A" x="10" y="27" width="12" height="1"/><rect fill="#4A2E3A" x="10" y="28" width="2" height="1"/><rect fill="#5E7185" x="12" y="28" width="2" height="1"/><rect fill="#4A2E3A" x="14" y="28" width="4" height="1"/><rect fill="#5E7185" x="18" y="28" width="2" height="1"/><rect fill="#4A2E3A" x="20" y="28" width="2" height="1"/><rect fill="#5E7185" x="11" y="29" width="10" height="1"/><rect fill="#4A2E3A" x="10" y="30" width="5" height="1"/><rect fill="#4A2E3A" x="17" y="30" width="5" height="1"/><rect fill="#FFE673" x="9" y="31" width="6" height="1"/><rect fill="#FFE673" x="17" y="31" width="6" height="1"/><rect fill="#FFE673" x="9" y="32" width="6" height="1"/><rect fill="#FFE673" x="17" y="32" width="6" height="1"/></svg><span class="label">YURI</span></div>
+    <a class="obj " href="mission.html?k=kiosk" data-k="kiosk" style="--x:11%;--y:58%"><span class="tile scr3" style="--tint:var(--lav)" aria-hidden="true"><img src="img3/kiosk.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><i class="ic bd" style="--i:url(icons/robot-face-happy.svg)"></i><b class="tn">01</b></span><span class="cs">대표 프로젝트</span><span class="nm" data-en="Holographic AI Kiosk">홀로그램 AI 키오스크</span></a><a class="obj " href="mission.html?k=jango" data-k="jango" style="--x:27%;--y:32%"><span class="tile scr3" style="--tint:var(--sky)" aria-hidden="true"><img src="img3/jango.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><i class="ic bd" style="--i:url(icons/users.svg)"></i><b class="tn">02</b></span><span class="nm" data-en="Jango">장고</span></a><a class="obj " href="mission.html?k=zentry" data-k="zentry" style="--x:44%;--y:62%"><span class="tile scr3" style="--tint:var(--pink)" aria-hidden="true"><img src="img3/zentry.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><i class="ic bd" style="--i:url(icons/heart.svg)"></i><b class="tn">03</b></span><span class="nm" data-en="Zentry · Doolittle">젠트리 · 두리틀</span></a><a class="obj " href="mission.html?k=jobkok" data-k="jobkok" style="--x:60%;--y:32%"><span class="tile scr3" style="--tint:var(--mint)" aria-hidden="true"><img src="img3/jobkok.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><i class="ic bd" style="--i:url(icons/briefcase.svg)"></i><b class="tn">04</b></span><span class="nm" data-en="Jobkok">잡콕</span></a><a class="obj " href="mission.html?k=literacy" data-k="literacy" style="--x:76%;--y:62%"><span class="tile scr3" style="--tint:var(--lemon)" aria-hidden="true"><img src="img3/literacy.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><i class="ic bd" style="--i:url(icons/book-open.svg)"></i><b class="tn">05</b></span><span class="nm" data-en="Literacy Expedition">문해력 탐험대</span></a><a class="obj " href="mission.html?k=interview" data-k="interview" style="--x:91%;--y:34%"><span class="tile scr3" style="--tint:var(--peach)" aria-hidden="true"><img src="img3/interview.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><i class="ic bd" style="--i:url(icons/mic.svg)"></i><b class="tn">06</b></span><span class="nm" data-en="Interview King">면접왕</span></a>
+    <div class="skyline" aria-hidden="true"><span class="layer layer--far"></span><span class="lights lights--far"></span><span class="layer layer--mid"></span><span class="lights lights--mid"></span><span class="layer layer--near"></span><span class="lights lights--near"></span></div>
   </div>
 
-  <main id="main">
-    <section class="ground" id="work" aria-labelledby="work-t">
-      <div class="wrap">
-        <div class="sec-head">
-          <div><span class="tag"><i class="ico ico--star" aria-hidden="true"></i>all stages</span><h2 id="work-t" data-en="Projects">작업 목록</h2><p data-en="Organized around my role and the problems I solved.">맡은 역할과 해결한 문제 중심으로 정리</p></div>
-          <a class="pbtn pbtn--ghost" href="#top" data-scroll-top>▲ <span data-en="Back to top">처음으로</span></a>
-        </div>
-        <ol class="list">
-        <li class="row" data-accent="coral">
-          <div class="thumb"><img src="images/projects/kiosk/hero.webp" width="1462" height="2600" alt="홀로그램 키오스크 메뉴 선택 화면" data-en-alt="Holographic kiosk menu selection screen" loading="lazy"></div>
-          <div class="body"><span class="badge-live" aria-hidden="false">now playing</span><span class="no">stage 1</span><h3><a href="projects/kiosk.html" data-en="Holographic AI Kiosk">홀로그램 AI 키오스크</a></h3><p data-en="Order by talking to an AI clerk or tapping the screen. Ordering continues by touch even when voice recognition fails.">AI 점원과의 대화나 화면 터치로 주문하는 홀로그램 키오스크. 음성이 끊겨도 터치로 주문을 이어가도록 처리</p></div>
-          <div class="meta"><ul class="chips-s"><li>Gemini API</li><li data-en="Speech recognition">음성 인식</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="violet">
-          <div class="thumb"><img src="images/projects/jango/jango-main-cropped.webp" width="1600" height="1000" alt="장고 채용 공고 목록 화면" data-en-alt="Jango job listings screen" loading="lazy"></div>
-          <div class="body"><span class="badge-live" aria-hidden="false">now playing</span><span class="no">stage 2</span><h3><a href="projects/jango.html" data-en="Jango">장고</a></h3><p data-en="An employment platform where job seekers with disabilities find postings and prepare for interviews. The interview format and on-screen support change with the type of disability.">장애인 구직자의 공고 탐색부터 면접 준비까지 잇는 고용 플랫폼. 장애 유형별로 면접 방식과 화면 지원 분리</p></div>
-          <div class="meta"><ul class="chips-s"><li>React</li><li>TypeScript</li><li>Firebase</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="cobalt">
-          <div class="thumb"><img src="images/projects/jobkok/jobkok-main-cropped.webp" width="1600" height="1075" alt="잡콕 메인 화면. 채용 공고 검색과 직군 아이콘" data-en-alt="Jobkok main screen. Job search and job category icons" loading="lazy"></div>
-          <div class="body"><span class="no">stage 3</span><h3><a href="projects/jobkok.html" data-en="Jobkok">잡콕</a></h3><p data-en="A recruiting service that runs from job postings to résumés, AI mock interviews, and results. The résumé you write is used directly for the mock interview.">채용 공고 · 이력서 · AI 모의면접 · 결과 확인을 잇는 채용 서비스. 작성한 이력서를 바로 모의면접으로 연결</p></div>
-          <div class="meta"><ul class="chips-s"><li>Java Spring</li><li>MySQL</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="yellow">
-          <div class="thumb"><img src="images/projects/literacy/literacy-lab-map.webp" width="1280" height="800" alt="문해력 탐험대 학생 탐험 지도. 분석의 연구소 지도 위 진단·학습 단계와 어휘 복습·탐험 기록 카드" data-en-alt="Literacy Expedition student map: diagnosis and learning steps on the Analysis Lab map, with vocabulary review and expedition log cards" loading="lazy"></div>
-          <div class="body"><span class="no">stage 4</span><h3><a href="projects/literacy.html" data-en="Literacy Expedition · Teacher">문해력 탐험대 · 선생님</a></h3><p data-en="An education service where students study literacy and teachers review diagnostic results.">학생은 문해력 학습, 선생님은 진단 결과 확인. 역할별로 화면을 나눈 교육 서비스</p></div>
-          <div class="meta"><ul class="chips-s"><li>HTML · CSS</li><li>JavaScript</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="peri">
-          <div class="thumb"><img src="images/projects/interview/screen-1.webp" width="1200" height="613" alt="면접왕 모의면접 유형 선택 화면" data-en-alt="Interview King mock interview type selection screen" loading="lazy"></div>
-          <div class="body"><span class="no">stage 5</span><h3><a href="projects/interview.html" data-en="Interview King">면접왕</a></h3><p data-en="An AI mock-interview service for university-admission and cabin-crew interviews. I published the screens that guide first-time users through to the end.">대입 · 승무원 면접 대비 AI 모의면접 서비스. 처음 이용해도 안내만 따라 면접을 마치는 화면 퍼블리싱</p></div>
-          <div class="meta"><ul class="chips-s"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="cyan">
-          <div class="thumb"><img src="images/projects/zentry/zentry-device-hero.webp" width="1600" height="1067" alt="두리틀 밴드를 찬 반려견이 아이 곁에서 자는 사진" data-en-alt="Dog wearing a Doolittle band, asleep next to a child" loading="lazy"></div>
-          <div class="body"><span class="no">stage 6</span><h3><a href="projects/zentry.html" data-en="Zentry · Doolittle">젠트리 · 두리틀</a></h3><p data-en="A monitoring service for checking a pet&#x27;s heart rate and breathing in real time. Staff watch several patients on one screen.">반려동물의 심박 · 호흡 실시간 모니터링 서비스. 여러 환자의 상태를 한 화면에 모아 확인</p></div>
-          <div class="meta"><ul class="chips-s"><li>Flutter</li><li>Dart</li><li>React</li><li>TCP</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        </ol>
+  <section class="tmap" aria-label="프로젝트 맵">
+  <p class="tm-help">길을 탭해 이동 · 건물을 탭해 열기</p>
+  <div class="tm" data-theme="0" role="group" aria-label="프로젝트 맵: 오브젝트 6개">
+    <canvas class="tm-cv" width="384" height="640" aria-hidden="true"></canvas>
+    <a class="tm-obj tm-obj--featured" href="mission.html?k=kiosk" data-k="kiosk" data-i="0" style="left:18.750%;top:12.500%" aria-label="대표 프로젝트 1, 홀로그램 AI 키오스크"><span class="tm-featured-label" aria-hidden="true" data-en="Featured">대표</span><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect fill="#3A2430" x="6" y="1" width="4" height="1"/><rect fill="#3A2430" x="5" y="2" width="1" height="1"/><rect fill="#E0524D" x="6" y="2" width="4" height="1"/><rect fill="#3A2430" x="10" y="2" width="3" height="1"/><rect fill="#3A2430" x="4" y="3" width="1" height="1"/><rect fill="#FF8F7A" x="5" y="3" width="6" height="1"/><rect fill="#6B7078" x="11" y="3" width="2" height="1"/><rect fill="#3A2430" x="13" y="3" width="1" height="1"/><rect fill="#3A2430" x="3" y="4" width="1" height="1"/><rect fill="#E0524D" x="4" y="4" width="7" height="1"/><rect fill="#6B7078" x="11" y="4" width="2" height="1"/><rect fill="#3A2430" x="13" y="4" width="1" height="1"/><rect fill="#3A2430" x="2" y="5" width="1" height="1"/><rect fill="#FF8F7A" x="3" y="5" width="8" height="1"/><rect fill="#6B7078" x="11" y="5" width="2" height="1"/><rect fill="#3A2430" x="13" y="5" width="1" height="1"/><rect fill="#3A2430" x="1" y="6" width="1" height="1"/><rect fill="#E0524D" x="2" y="6" width="12" height="1"/><rect fill="#3A2430" x="14" y="6" width="1" height="1"/><rect fill="#3A2430" x="0" y="7" width="1" height="1"/><rect fill="#FF8F7A" x="1" y="7" width="14" height="1"/><rect fill="#3A2430" x="15" y="7" width="1" height="1"/><rect fill="#3A2430" x="1" y="8" width="2" height="1"/><rect fill="#F0DCC0" x="3" y="8" width="10" height="1"/><rect fill="#3A2430" x="13" y="8" width="2" height="1"/><rect fill="#3A2430" x="2" y="9" width="1" height="1"/><rect fill="#FFF4E0" x="3" y="9" width="1" height="1"/><rect fill="#B9E0FF" x="4" y="9" width="2" height="1"/><rect fill="#FFF4E0" x="6" y="9" width="4" height="1"/><rect fill="#B9E0FF" x="10" y="9" width="2" height="1"/><rect fill="#FFF4E0" x="12" y="9" width="1" height="1"/><rect fill="#3A2430" x="13" y="9" width="1" height="1"/><rect fill="#3A2430" x="2" y="10" width="1" height="1"/><rect fill="#FFF4E0" x="3" y="10" width="1" height="1"/><rect fill="#B9E0FF" x="4" y="10" width="2" height="1"/><rect fill="#FFF4E0" x="6" y="10" width="1" height="1"/><rect fill="#B07840" x="7" y="10" width="2" height="1"/><rect fill="#FFF4E0" x="9" y="10" width="1" height="1"/><rect fill="#B9E0FF" x="10" y="10" width="2" height="1"/><rect fill="#FFF4E0" x="12" y="10" width="1" height="1"/><rect fill="#3A2430" x="13" y="10" width="1" height="1"/><rect fill="#3A2430" x="2" y="11" width="1" height="1"/><rect fill="#FFF4E0" x="3" y="11" width="4" height="1"/><rect fill="#B07840" x="7" y="11" width="2" height="1"/><rect fill="#FFF4E0" x="9" y="11" width="4" height="1"/><rect fill="#3A2430" x="13" y="11" width="1" height="1"/><rect fill="#3A2430" x="2" y="12" width="1" height="1"/><rect fill="#FFF4E0" x="3" y="12" width="4" height="1"/><rect fill="#B07840" x="7" y="12" width="1" height="1"/><rect fill="#FFE673" x="8" y="12" width="1" height="1"/><rect fill="#FFF4E0" x="9" y="12" width="4" height="1"/><rect fill="#3A2430" x="13" y="12" width="1" height="1"/><rect fill="#3A2430" x="2" y="13" width="1" height="1"/><rect fill="#FFF4E0" x="3" y="13" width="4" height="1"/><rect fill="#B07840" x="7" y="13" width="2" height="1"/><rect fill="#FFF4E0" x="9" y="13" width="4" height="1"/><rect fill="#3A2430" x="13" y="13" width="1" height="1"/><rect fill="#3A2430" x="2" y="14" width="1" height="1"/><rect fill="#FFF4E0" x="3" y="14" width="4" height="1"/><rect fill="#B07840" x="7" y="14" width="2" height="1"/><rect fill="#FFF4E0" x="9" y="14" width="4" height="1"/><rect fill="#3A2430" x="13" y="14" width="1" height="1"/><rect fill="#3A2430" x="3" y="15" width="10" height="1"/></svg><span class="tm-nm" data-en="Holographic AI Kiosk">홀로그램 AI 키오스크</span></a><a class="tm-obj" href="mission.html?k=jango" data-k="jango" data-i="1" style="left:52.083%;top:45.000%" aria-label="프로젝트 2, 장고"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect fill="#3A2430" x="5" y="1" width="6" height="1"/><rect fill="#3A2430" x="4" y="2" width="1" height="1"/><rect fill="#8C93A0" x="5" y="2" width="6" height="1"/><rect fill="#3A2430" x="11" y="2" width="1" height="1"/><rect fill="#3A2430" x="4" y="3" width="1" height="1"/><rect fill="#8C93A0" x="5" y="3" width="1" height="1"/><rect fill="#fff" x="6" y="3" width="1" height="1"/><rect fill="#B9E0FF" x="7" y="3" width="3" height="1"/><rect fill="#8C93A0" x="10" y="3" width="1" height="1"/><rect fill="#3A2430" x="11" y="3" width="1" height="1"/><rect fill="#3A2430" x="4" y="4" width="1" height="1"/><rect fill="#8C93A0" x="5" y="4" width="1" height="1"/><rect fill="#B9E0FF" x="6" y="4" width="4" height="1"/><rect fill="#8C93A0" x="10" y="4" width="1" height="1"/><rect fill="#3A2430" x="11" y="4" width="1" height="1"/><rect fill="#3A2430" x="4" y="5" width="1" height="1"/><rect fill="#8C93A0" x="5" y="5" width="1" height="1"/><rect fill="#B9E0FF" x="6" y="5" width="4" height="1"/><rect fill="#8C93A0" x="10" y="5" width="1" height="1"/><rect fill="#3A2430" x="11" y="5" width="1" height="1"/><rect fill="#3A2430" x="4" y="6" width="1" height="1"/><rect fill="#8C93A0" x="5" y="6" width="6" height="1"/><rect fill="#3A2430" x="11" y="6" width="1" height="1"/><rect fill="#3A2430" x="2" y="7" width="5" height="1"/><rect fill="#6B7078" x="7" y="7" width="2" height="1"/><rect fill="#3A2430" x="9" y="7" width="5" height="1"/><rect fill="#3A2430" x="1" y="8" width="1" height="1"/><rect fill="#D9A066" x="2" y="8" width="12" height="1"/><rect fill="#3A2430" x="14" y="8" width="1" height="1"/><rect fill="#3A2430" x="1" y="9" width="1" height="1"/><rect fill="#B07840" x="2" y="9" width="12" height="1"/><rect fill="#3A2430" x="14" y="9" width="1" height="1"/><rect fill="#3A2430" x="2" y="10" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="10" width="2" height="1"/><rect fill="#3A2430" x="5" y="10" width="6" height="1"/><rect fill="#7A4B2A" x="11" y="10" width="2" height="1"/><rect fill="#3A2430" x="13" y="10" width="1" height="1"/><rect fill="#3A2430" x="2" y="11" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="11" width="2" height="1"/><rect fill="#3A2430" x="5" y="11" width="1" height="1"/><rect fill="#3A2430" x="10" y="11" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="11" width="2" height="1"/><rect fill="#3A2430" x="13" y="11" width="1" height="1"/><rect fill="#3A2430" x="2" y="12" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="12" width="2" height="1"/><rect fill="#3A2430" x="5" y="12" width="1" height="1"/><rect fill="#3A2430" x="10" y="12" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="12" width="2" height="1"/><rect fill="#3A2430" x="13" y="12" width="1" height="1"/><rect fill="#3A2430" x="2" y="13" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="13" width="2" height="1"/><rect fill="#3A2430" x="5" y="13" width="1" height="1"/><rect fill="#3A2430" x="10" y="13" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="13" width="2" height="1"/><rect fill="#3A2430" x="13" y="13" width="1" height="1"/><rect fill="#3A2430" x="2" y="14" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="14" width="2" height="1"/><rect fill="#3A2430" x="5" y="14" width="1" height="1"/><rect fill="#3A2430" x="10" y="14" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="14" width="2" height="1"/><rect fill="#3A2430" x="13" y="14" width="1" height="1"/><rect fill="#3A2430" x="3" y="15" width="2" height="1"/><rect fill="#3A2430" x="11" y="15" width="2" height="1"/></svg><span class="tm-nm" data-en="Jango">장고</span></a><a class="tm-obj" href="mission.html?k=zentry" data-k="zentry" data-i="2" style="left:68.750%;top:55.000%" aria-label="프로젝트 3, 젠트리 · 두리틀"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect fill="#3A2430" x="2" y="1" width="12" height="1"/><rect fill="#3A2430" x="1" y="2" width="1" height="1"/><rect fill="#D9A066" x="2" y="2" width="12" height="1"/><rect fill="#3A2430" x="14" y="2" width="1" height="1"/><rect fill="#3A2430" x="1" y="3" width="1" height="1"/><rect fill="#D9A066" x="2" y="3" width="2" height="1"/><rect fill="#FFF4E0" x="4" y="3" width="3" height="1"/><rect fill="#D9A066" x="7" y="3" width="1" height="1"/><rect fill="#FF8FA8" x="8" y="3" width="3" height="1"/><rect fill="#B9E0FF" x="11" y="3" width="2" height="1"/><rect fill="#D9A066" x="13" y="3" width="1" height="1"/><rect fill="#3A2430" x="14" y="3" width="1" height="1"/><rect fill="#3A2430" x="1" y="4" width="1" height="1"/><rect fill="#D9A066" x="2" y="4" width="2" height="1"/><rect fill="#FFF4E0" x="4" y="4" width="3" height="1"/><rect fill="#D9A066" x="7" y="4" width="1" height="1"/><rect fill="#FF8FA8" x="8" y="4" width="3" height="1"/><rect fill="#B9E0FF" x="11" y="4" width="2" height="1"/><rect fill="#D9A066" x="13" y="4" width="1" height="1"/><rect fill="#3A2430" x="14" y="4" width="1" height="1"/><rect fill="#3A2430" x="1" y="5" width="1" height="1"/><rect fill="#D9A066" x="2" y="5" width="2" height="1"/><rect fill="#FFF4E0" x="4" y="5" width="3" height="1"/><rect fill="#D9A066" x="7" y="5" width="1" height="1"/><rect fill="#FF8FA8" x="8" y="5" width="3" height="1"/><rect fill="#B9E0FF" x="11" y="5" width="2" height="1"/><rect fill="#D9A066" x="13" y="5" width="1" height="1"/><rect fill="#3A2430" x="14" y="5" width="1" height="1"/><rect fill="#3A2430" x="1" y="6" width="1" height="1"/><rect fill="#D9A066" x="2" y="6" width="3" height="1"/><rect fill="#FFE673" x="5" y="6" width="3" height="1"/><rect fill="#D9A066" x="8" y="6" width="1" height="1"/><rect fill="#FFF4E0" x="9" y="6" width="3" height="1"/><rect fill="#D9A066" x="12" y="6" width="2" height="1"/><rect fill="#3A2430" x="14" y="6" width="1" height="1"/><rect fill="#3A2430" x="1" y="7" width="1" height="1"/><rect fill="#D9A066" x="2" y="7" width="3" height="1"/><rect fill="#FFE673" x="5" y="7" width="3" height="1"/><rect fill="#D9A066" x="8" y="7" width="1" height="1"/><rect fill="#FFF4E0" x="9" y="7" width="3" height="1"/><rect fill="#D9A066" x="12" y="7" width="2" height="1"/><rect fill="#3A2430" x="14" y="7" width="1" height="1"/><rect fill="#3A2430" x="1" y="8" width="1" height="1"/><rect fill="#B07840" x="2" y="8" width="12" height="1"/><rect fill="#3A2430" x="14" y="8" width="1" height="1"/><rect fill="#3A2430" x="2" y="9" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="9" width="2" height="1"/><rect fill="#3A2430" x="5" y="9" width="6" height="1"/><rect fill="#7A4B2A" x="11" y="9" width="2" height="1"/><rect fill="#3A2430" x="13" y="9" width="1" height="1"/><rect fill="#3A2430" x="2" y="10" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="10" width="2" height="1"/><rect fill="#3A2430" x="5" y="10" width="1" height="1"/><rect fill="#3A2430" x="10" y="10" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="10" width="2" height="1"/><rect fill="#3A2430" x="13" y="10" width="1" height="1"/><rect fill="#3A2430" x="2" y="11" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="11" width="2" height="1"/><rect fill="#3A2430" x="5" y="11" width="1" height="1"/><rect fill="#3A2430" x="10" y="11" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="11" width="2" height="1"/><rect fill="#3A2430" x="13" y="11" width="1" height="1"/><rect fill="#3A2430" x="2" y="12" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="12" width="2" height="1"/><rect fill="#3A2430" x="5" y="12" width="1" height="1"/><rect fill="#3A2430" x="10" y="12" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="12" width="2" height="1"/><rect fill="#3A2430" x="13" y="12" width="1" height="1"/><rect fill="#3A2430" x="2" y="13" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="13" width="2" height="1"/><rect fill="#3A2430" x="5" y="13" width="1" height="1"/><rect fill="#3A2430" x="10" y="13" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="13" width="2" height="1"/><rect fill="#3A2430" x="13" y="13" width="1" height="1"/><rect fill="#3A2430" x="2" y="14" width="1" height="1"/><rect fill="#7A4B2A" x="3" y="14" width="2" height="1"/><rect fill="#3A2430" x="5" y="14" width="1" height="1"/><rect fill="#3A2430" x="10" y="14" width="1" height="1"/><rect fill="#7A4B2A" x="11" y="14" width="2" height="1"/><rect fill="#3A2430" x="13" y="14" width="1" height="1"/><rect fill="#3A2430" x="3" y="15" width="2" height="1"/><rect fill="#3A2430" x="11" y="15" width="2" height="1"/></svg><span class="tm-nm" data-en="Zentry · Doolittle">젠트리 · 두리틀</span></a><a class="tm-obj" href="mission.html?k=jobkok" data-k="jobkok" data-i="3" style="left:60.417%;top:72.500%" aria-label="프로젝트 4, 잡콕"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect fill="#3A2430" x="3" y="1" width="10" height="1"/><rect fill="#3A2430" x="2" y="2" width="1" height="1"/><rect fill="#C9CED4" x="3" y="2" width="10" height="1"/><rect fill="#3A2430" x="13" y="2" width="1" height="1"/><rect fill="#3A2430" x="1" y="3" width="1" height="1"/><rect fill="#C9CED4" x="2" y="3" width="12" height="1"/><rect fill="#3A2430" x="14" y="3" width="1" height="1"/><rect fill="#3A2430" x="0" y="4" width="1" height="1"/><rect fill="#C9CED4" x="1" y="4" width="14" height="1"/><rect fill="#3A2430" x="15" y="4" width="1" height="1"/><rect fill="#3A2430" x="0" y="5" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="5" width="5" height="1"/><rect fill="#2B2233" x="6" y="5" width="4" height="1"/><rect fill="#9AA0A8" x="10" y="5" width="5" height="1"/><rect fill="#3A2430" x="15" y="5" width="1" height="1"/><rect fill="#3A2430" x="0" y="6" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="6" width="1" height="1"/><rect fill="#C9CED4" x="2" y="6" width="3" height="1"/><rect fill="#2B2233" x="5" y="6" width="6" height="1"/><rect fill="#9AA0A8" x="11" y="6" width="4" height="1"/><rect fill="#3A2430" x="15" y="6" width="1" height="1"/><rect fill="#3A2430" x="0" y="7" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="7" width="1" height="1"/><rect fill="#C9CED4" x="2" y="7" width="3" height="1"/><rect fill="#2B2233" x="5" y="7" width="6" height="1"/><rect fill="#9AA0A8" x="11" y="7" width="4" height="1"/><rect fill="#3A2430" x="15" y="7" width="1" height="1"/><rect fill="#3A2430" x="0" y="8" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="8" width="3" height="1"/><rect fill="#2B2233" x="4" y="8" width="8" height="1"/><rect fill="#C9CED4" x="12" y="8" width="2" height="1"/><rect fill="#9AA0A8" x="14" y="8" width="1" height="1"/><rect fill="#3A2430" x="15" y="8" width="1" height="1"/><rect fill="#3A2430" x="0" y="9" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="9" width="3" height="1"/><rect fill="#2B2233" x="4" y="9" width="8" height="1"/><rect fill="#C9CED4" x="12" y="9" width="2" height="1"/><rect fill="#9AA0A8" x="14" y="9" width="1" height="1"/><rect fill="#3A2430" x="15" y="9" width="1" height="1"/><rect fill="#3A2430" x="0" y="10" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="10" width="3" height="1"/><rect fill="#2B2233" x="4" y="10" width="8" height="1"/><rect fill="#9AA0A8" x="12" y="10" width="3" height="1"/><rect fill="#3A2430" x="15" y="10" width="1" height="1"/><rect fill="#3A2430" x="0" y="11" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="11" width="3" height="1"/><rect fill="#2B2233" x="4" y="11" width="8" height="1"/><rect fill="#9AA0A8" x="12" y="11" width="3" height="1"/><rect fill="#3A2430" x="15" y="11" width="1" height="1"/><rect fill="#3A2430" x="0" y="12" width="1" height="1"/><rect fill="#9AA0A8" x="1" y="12" width="3" height="1"/><rect fill="#2B2233" x="4" y="12" width="8" height="1"/><rect fill="#9AA0A8" x="12" y="12" width="3" height="1"/><rect fill="#3A2430" x="15" y="12" width="1" height="1"/><rect fill="#3A2430" x="0" y="13" width="1" height="1"/><rect fill="#6B7078" x="1" y="13" width="14" height="1"/><rect fill="#3A2430" x="15" y="13" width="1" height="1"/><rect fill="#3A2430" x="0" y="14" width="1" height="1"/><rect fill="#6B7078" x="1" y="14" width="14" height="1"/><rect fill="#3A2430" x="15" y="14" width="1" height="1"/><rect fill="#3A2430" x="1" y="15" width="14" height="1"/></svg><span class="tm-nm" data-en="Jobkok">잡콕</span></a><a class="tm-obj" href="mission.html?k=literacy" data-k="literacy" data-i="4" style="left:47.917%;top:87.500%" aria-label="프로젝트 5, 문해력 탐험대"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect fill="#3A2430" x="13" y="1" width="2" height="1"/><rect fill="#3A2430" x="3" y="2" width="10" height="1"/><rect fill="#FFE673" x="13" y="2" width="2" height="1"/><rect fill="#3A2430" x="15" y="2" width="1" height="1"/><rect fill="#3A2430" x="2" y="3" width="1" height="1"/><rect fill="#FF8F7A" x="3" y="3" width="10" height="1"/><rect fill="#FFE673" x="13" y="3" width="2" height="1"/><rect fill="#3A2430" x="15" y="3" width="1" height="1"/><rect fill="#3A2430" x="2" y="4" width="1" height="1"/><rect fill="#FF8F7A" x="3" y="4" width="10" height="1"/><rect fill="#FFE673" x="13" y="4" width="2" height="1"/><rect fill="#3A2430" x="15" y="4" width="1" height="1"/><rect fill="#3A2430" x="2" y="5" width="1" height="1"/><rect fill="#E0524D" x="3" y="5" width="9" height="1"/><rect fill="#7A4B2A" x="12" y="5" width="2" height="1"/><rect fill="#FFE673" x="14" y="5" width="1" height="1"/><rect fill="#3A2430" x="15" y="5" width="1" height="1"/><rect fill="#3A2430" x="2" y="6" width="1" height="1"/><rect fill="#E0524D" x="3" y="6" width="2" height="1"/><rect fill="#2B2233" x="5" y="6" width="6" height="1"/><rect fill="#E0524D" x="11" y="6" width="2" height="1"/><rect fill="#3A2430" x="13" y="6" width="2" height="1"/><rect fill="#3A2430" x="2" y="7" width="1" height="1"/><rect fill="#E0524D" x="3" y="7" width="10" height="1"/><rect fill="#3A2430" x="13" y="7" width="1" height="1"/><rect fill="#3A2430" x="2" y="8" width="1" height="1"/><rect fill="#E0524D" x="3" y="8" width="10" height="1"/><rect fill="#3A2430" x="13" y="8" width="1" height="1"/><rect fill="#3A2430" x="2" y="9" width="1" height="1"/><rect fill="#E0524D" x="3" y="9" width="10" height="1"/><rect fill="#3A2430" x="13" y="9" width="1" height="1"/><rect fill="#3A2430" x="3" y="10" width="4" height="1"/><rect fill="#7A4B2A" x="7" y="10" width="2" height="1"/><rect fill="#3A2430" x="9" y="10" width="4" height="1"/><rect fill="#3A2430" x="6" y="11" width="1" height="1"/><rect fill="#7A4B2A" x="7" y="11" width="2" height="1"/><rect fill="#3A2430" x="9" y="11" width="1" height="1"/><rect fill="#3A2430" x="6" y="12" width="1" height="1"/><rect fill="#7A4B2A" x="7" y="12" width="2" height="1"/><rect fill="#3A2430" x="9" y="12" width="1" height="1"/><rect fill="#3A2430" x="6" y="13" width="1" height="1"/><rect fill="#7A4B2A" x="7" y="13" width="2" height="1"/><rect fill="#3A2430" x="9" y="13" width="1" height="1"/><rect fill="#3A2430" x="5" y="14" width="1" height="1"/><rect fill="#6B7078" x="6" y="14" width="4" height="1"/><rect fill="#3A2430" x="10" y="14" width="1" height="1"/><rect fill="#3A2430" x="6" y="15" width="4" height="1"/></svg><span class="tm-nm" data-en="Literacy Expedition">문해력 탐험대</span></a><a class="tm-obj" href="mission.html?k=interview" data-k="interview" data-i="5" style="left:85.417%;top:87.500%" aria-label="프로젝트 6, 면접왕"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect fill="#3A2430" x="7" y="1" width="8" height="1"/><rect fill="#3A2430" x="6" y="2" width="1" height="1"/><rect fill="#D9A066" x="7" y="2" width="2" height="1"/><rect fill="#FF8F7A" x="9" y="2" width="6" height="1"/><rect fill="#3A2430" x="15" y="2" width="1" height="1"/><rect fill="#3A2430" x="6" y="3" width="1" height="1"/><rect fill="#D9A066" x="7" y="3" width="2" height="1"/><rect fill="#FF8FA8" x="9" y="3" width="6" height="1"/><rect fill="#3A2430" x="15" y="3" width="1" height="1"/><rect fill="#3A2430" x="6" y="4" width="1" height="1"/><rect fill="#D9A066" x="7" y="4" width="2" height="1"/><rect fill="#FF8FA8" x="9" y="4" width="6" height="1"/><rect fill="#3A2430" x="15" y="4" width="1" height="1"/><rect fill="#3A2430" x="6" y="5" width="1" height="1"/><rect fill="#D9A066" x="7" y="5" width="2" height="1"/><rect fill="#FF8FA8" x="9" y="5" width="6" height="1"/><rect fill="#3A2430" x="15" y="5" width="1" height="1"/><rect fill="#3A2430" x="6" y="6" width="1" height="1"/><rect fill="#D9A066" x="7" y="6" width="2" height="1"/><rect fill="#E0524D" x="9" y="6" width="4" height="1"/><rect fill="#FF8FA8" x="13" y="6" width="2" height="1"/><rect fill="#3A2430" x="15" y="6" width="1" height="1"/><rect fill="#3A2430" x="6" y="7" width="1" height="1"/><rect fill="#D9A066" x="7" y="7" width="2" height="1"/><rect fill="#3A2430" x="9" y="7" width="6" height="1"/><rect fill="#3A2430" x="6" y="8" width="1" height="1"/><rect fill="#D9A066" x="7" y="8" width="2" height="1"/><rect fill="#3A2430" x="9" y="8" width="1" height="1"/><rect fill="#3A2430" x="6" y="9" width="1" height="1"/><rect fill="#D9A066" x="7" y="9" width="2" height="1"/><rect fill="#3A2430" x="9" y="9" width="1" height="1"/><rect fill="#3A2430" x="6" y="10" width="1" height="1"/><rect fill="#D9A066" x="7" y="10" width="2" height="1"/><rect fill="#3A2430" x="9" y="10" width="1" height="1"/><rect fill="#3A2430" x="4" y="11" width="3" height="1"/><rect fill="#D9A066" x="7" y="11" width="2" height="1"/><rect fill="#3A2430" x="9" y="11" width="3" height="1"/><rect fill="#3A2430" x="3" y="12" width="1" height="1"/><rect fill="#9AA0A8" x="4" y="12" width="1" height="1"/><rect fill="#C9CED4" x="5" y="12" width="4" height="1"/><rect fill="#9AA0A8" x="9" y="12" width="3" height="1"/><rect fill="#3A2430" x="12" y="12" width="1" height="1"/><rect fill="#3A2430" x="3" y="13" width="1" height="1"/><rect fill="#9AA0A8" x="4" y="13" width="8" height="1"/><rect fill="#3A2430" x="12" y="13" width="1" height="1"/><rect fill="#3A2430" x="3" y="14" width="1" height="1"/><rect fill="#9AA0A8" x="4" y="14" width="8" height="1"/><rect fill="#3A2430" x="12" y="14" width="1" height="1"/><rect fill="#3A2430" x="4" y="15" width="8" height="1"/></svg><span class="tm-nm" data-en="Interview King">면접왕</span></a>
+    <div class="tm-me" aria-hidden="true"></div>
+    <div class="tm-fx" aria-hidden="true"></div>
+  </div>
+  <section class="dlg" id="dlg" hidden role="dialog" aria-modal="false" aria-labelledby="dlg-nm" aria-describedby="dlg-pr dlg-role">
+    <div class="dlg-por" id="dlg-por" aria-hidden="true"></div>
+    <div class="dlg-tx" aria-live="polite"><b id="dlg-nm" class="dlg-name"></b><p class="dlg-line"><span class="dlg-label" id="dlg-l1">문제</span><span id="dlg-pr"></span></p><p class="dlg-line"><span class="dlg-label" id="dlg-l2">내가 한 일</span><span id="dlg-role"></span></p></div>
+    <a class="dlg-go" id="dlg-go" href="#">자세히 보기</a>
+    <button class="dlg-x" id="dlg-x" type="button" aria-label="프로젝트 정보 닫기">닫기</button>
+  </section>
+</section>
 
-        <div class="bonus">
-          <div class="sec-head"><div><span class="tag"><i class="ico ico--star" aria-hidden="true"></i>side quests</span><h2 data-en="Personal projects">개인 작업물</h2></div></div>
-          <button class="pbtn pbtn--ghost side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side-list" data-en="+ Show 4 personal projects">+ 개인 작업물 4개 보기</button>
-          <ul class="list" id="side-list" hidden>
-        <li class="row" data-accent="violet">
-          <div class="thumb"><img src="images/projects/newo/newo-landing.webp" width="1180" height="634" alt="뉴오 랜딩 페이지" data-en-alt="NEW:O landing page" loading="lazy"></div>
-          <div class="body"><h3><a href="projects/newo.html" data-en="NEW:O">뉴오</a></h3><p data-en="Pixel-art metaverse office · startup project">도트 그래픽 메타버스 오피스 · 창업 프로젝트</p></div>
-          <div class="meta"><ul class="chips-s"><li>2022</li><li>Phaser.js</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="yellow">
-          <div class="thumb"><img src="images/projects/energy/energy-data-exhibit.webp" width="1200" height="564" alt="메타버스 에너지 전시관 온실가스 데이터 전시물" data-en-alt="Metaverse Energy Exhibition greenhouse gas data exhibit" loading="lazy"></div>
-          <div class="body"><h3><a href="projects/energy.html" data-en="Metaverse Energy Exhibition">메타버스 에너지 전시관</a></h3><p data-en="A virtual exhibition for walking through energy data · contest Encouragement Award">에너지 데이터를 걸어 다니며 보는 가상 전시관 · 공모전 장려상</p></div>
-          <div class="meta"><ul class="chips-s"><li>2021–22</li><li>Unity</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="mint">
-          <div class="thumb"><img src="images/projects/careform/careform-splash.webp" width="327" height="640" alt="케어팜 앱 스플래시 화면" data-en-alt="Carefarm app splash screen" loading="lazy"></div>
-          <div class="body"><h3><a href="projects/careform.html" data-en="Carefarm">케어팜</a></h3><p data-en="Android app for caregiver matching and finding care facilities · solo project">간병인 매칭과 요양 시설 검색 안드로이드 앱 · 1인 개발</p></div>
-          <div class="meta"><ul class="chips-s"><li>2021–22</li><li>Java</li><li>PHP</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-        <li class="row" data-accent="coral">
-          <div class="thumb"><img src="images/projects/sketchers/sketchers-splash.webp" width="331" height="640" alt="스케치스 앱 스플래시 화면" data-en-alt="Skeches app splash screen" loading="lazy"></div>
-          <div class="body"><h3><a href="projects/sketchers.html" data-en="Skeches">스케치스</a></h3><p data-en="Android app for organizing sketch references · solo project">스케치 자료를 정리하는 안드로이드 앱 · 1인 개발</p></div>
-          <div class="meta"><ul class="chips-s"><li>2021</li><li>Java</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
-        </li>
-          </ul>
-          <p class="demo-link"><a href="samples/quest3/" data-en="Interactive demo: world-map version of this portfolio (canvas tilemap · BFS pathfinding)">인터랙티브 데모: 월드맵으로 보는 포트폴리오 (캔버스 타일맵 · BFS 길찾기)</a></p>
-        </div>
+  <section class="mission" aria-live="polite" aria-labelledby="m-name">
+    <div>
+      <button class="m-toggle" id="m-toggle" type="button" aria-expanded="true" aria-controls="m-body"><span>프로젝트 요약</span><span aria-hidden="true" id="m-caret">&#9662;</span></button>
+      <p class="label m-lab">선택한 프로젝트</p>
+      <div class="stg"><span class="label" id="m-stage"></span><span class="badge" id="m-badge"></span></div>
+      <h2 id="m-name"></h2>
+      <div id="m-body">
+      <p class="pr"><b class="k">문제</b><span id="m-problem"></span></p>
+      <p class="role"><b class="k">내가 한 일</b><span id="m-role"></span></p>
+      <div class="act"><a class="btn" id="m-go" href="#"><span data-en="자세히 보기">자세히 보기</span> &#9654;</a><ul class="sc" id="m-tech" aria-label="STRENGTHS"></ul></div>
       </div>
-    </section>
+    </div>
+    <div class="m-mon" aria-hidden="true"><div class="scr"><img id="m-img" src="img3/kiosk.webp" width="640" height="400" alt=""></div><span class="label" id="m-ch">ch.1</span></div>
+  </section>
+</div>
 
-    <section class="ground" id="about" aria-labelledby="about-t">
-      <div class="wrap">
-        <div class="sec-head"><div><span class="tag"><i class="ico ico--heart" aria-hidden="true"></i>character</span><h2 id="about-t" data-en="About">소개</h2></div></div>
-        <div class="profile">
-          <aside class="charcard" aria-labelledby="charcard-name">
-            <figure class="portrait">
-              <img src="images/profile/jung-yuri.webp" width="600" height="851" alt="정유리 프로필 사진" data-en-alt="Profile photo of Yuri Jung" loading="lazy">
-            </figure>
-            <div class="charcard__name">
-              <h3 id="charcard-name" data-en="Yuri Jung">정유리</h3>
-              <p class="role">frontend developer</p>
-            </div>
-            <dl class="facts">
-              <div><dt data-en="Total experience">총경력</dt><dd data-en="3 yrs 10 mos">3년 10개월</dd></div>
-              <div><dt data-en="Date of birth">생년월일</dt><dd>1998.10.02</dd></div>
-              <div><dt data-en="Education">학력</dt><dd data-en="Academic Credit Bank System">학점은행제 졸업</dd></div>
-              <div><dt data-en="Phone">연락처</dt><dd><a href="tel:01040965625">010-4096-5625</a></dd></div>
-              <div><dt data-en="Expected salary">희망연봉</dt><dd data-en="KRW 40M or more (negotiable)">4,000만원 이상 (협의)</dd></div>
-            </dl>
-          </aside>
-          <div class="bio">
-            <div class="dialog"><p class="say" data-en="I build screens people can use on their first try.">처음 쓰는 사람도 헤매지 않는 화면을 만드는 개발자</p><span class="dialog__next" aria-hidden="true"></span></div>
-            <p data-en="When building a voice-ordering kiosk, what I wrestled with longest was the customer's worry: “Is it even listening to me?” The answer turned out to be a single “Listening” indicator at the top of the screen.">음성 주문 키오스크를 만들 때 제일 오래 붙잡은 건 ‘지금 내 말 듣고 있나?’ 하는 손님의 불안이었어요. 답은 화면 맨 위의 ‘듣고 있어요’ 표시 하나였어요.</p>
-            <p data-en="I like finding and fixing those small moments where people get stuck. I spent two and a half years building a vet app at Zentry, and now I work on the frontend at Withmind.">이렇게 사소한 데서 막히는 순간을 찾아 고치는 일을 좋아해요. 젠트리에서 2년 반 동안 수의사용 앱을 만들었고, 지금은 위드마인드에서 프론트엔드를 맡고 있어요.</p>
-            <p class="focus-label" id="strengths-label" data-en="Strengths">특기</p>
-            <ul class="chips" aria-labelledby="strengths-label">
-              <li data-en="Web accessibility">웹 접근성</li><li data-en="AI service integration">AI 서비스 연동</li><li data-en="Real-time interfaces">실시간 화면</li><li data-en="Responsive UI">반응형 화면</li><li data-en="Working with planners and designers">기획·디자인 협업</li>
-            </ul>
-          </div>
-        </div>
-        <div class="inventory">
-          <h3>inventory · skills</h3>
-          <ul class="slots">
-            <li class="slot"><p><i class="ico ico--monitor" aria-hidden="true"></i>Frontend</p><ul><li>HTML · CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vite</li></ul></li>
-            <li class="slot"><p><i class="ico ico--phone" aria-hidden="true"></i>Mobile</p><ul><li>Flutter · Dart</li><li>Android · Java</li></ul></li>
-            <li class="slot"><p><i class="ico ico--db" aria-hidden="true"></i>Backend · Data</p><ul><li>Firebase</li><li>Java Spring</li><li>MySQL</li><li>PHP</li><li>TCP</li></ul></li>
-            <li class="slot"><p><i class="ico ico--spark" aria-hidden="true"></i>AI · Interactive</p><ul><li>Gemini API</li><li>Speech recognition</li><li>Unity · C#</li><li>Phaser.js</li></ul></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">소개</span></div>
+<section class="zone zone--char" id="about" aria-labelledby="ab-t"><div class="wrap">
+  <div class="hudhead"><span class="prog">00 / 03</span><h2 id="ab-t"><span data-en="About">소개</span></h2><span class="label">소개</span></div>
+  <div class="charbox">
+    <figure class="portrait"><img src="images/profile/jung-yuri.webp" width="600" height="851" alt="정유리 프로필 사진" data-en-alt="Profile photo of Yuri Jung" loading="lazy"><figcaption><b data-en="Yuri Jung">정유리</b><span>Frontend Developer</span></figcaption></figure>
+    <div class="bio">
+      <p class="say" data-en="I build screens people can use on their first try.">처음 쓰는 사람도 헤매지 않는 화면을 만드는 개발자</p>
+      <p data-en="When building a voice-ordering kiosk, what I wrestled with longest was the customer&#39;s worry: “Is it even listening to me?” The answer turned out to be a single “Listening” indicator at the top of the screen.">음성 주문 키오스크를 만들 때 제일 오래 붙잡은 건 ‘지금 내 말 듣고 있나?’ 하는 손님의 불안이었어요. 답은 화면 맨 위의 ‘듣고 있어요’ 표시 하나였어요.</p>
+      <p data-en="I like finding and fixing those small moments where people get stuck. I spent two and a half years building a vet app at Zentry, and now I work on the frontend at Withmind.">이렇게 사소한 데서 막히는 순간을 찾아 고치는 일을 좋아해요. 젠트리에서 2년 반 동안 수의사용 앱을 만들었고, 지금은 위드마인드에서 프론트엔드를 맡고 있어요.</p>
+      <p class="label" style="margin:16px 0 8px">강점</p>
+      <ul class="chips"><li data-en="Web accessibility">웹 접근성</li><li data-en="AI service integration">AI 서비스 연동</li><li data-en="Real-time interfaces">실시간 화면</li><li data-en="Responsive UI">반응형 화면</li><li data-en="Working with planners and designers">기획·디자인 협업</li></ul>
+      <dl class="facts2"><div><dt data-en="Total experience">총경력</dt><dd data-en="3 yrs 10 mos">3년 10개월</dd></div></dl>
+    </div>
+    <div class="invbox"><p class="label">기술 스택</p>
+      <div class="invg"><p><b>Frontend</b> HTML · CSS · JavaScript · TypeScript · React · Vite</p><p><b>Mobile</b> Flutter · Dart · Android · Java</p><p><b>Backend · Data</b> Firebase · Java Spring · MySQL · PHP · TCP</p><p><b>AI · Interactive</b> Gemini API · Speech recognition · Unity · Phaser.js</p></div></div>
+  </div>
+</div></section>
+<section class="zone zone--build" id="build" aria-labelledby="bd-t"><div class="wrap">
+  <div class="hudhead"><span class="prog">BUILD</span><h2 id="bd-t"><span data-en="How this site is built">사이트 제작</span></h2><span class="label">사이트 제작</span></div>
+  <p class="build-lead" data-en="This portfolio is one pixel world map. Moving between projects is a real interaction, not a menu.">이 포트폴리오는 하나의 도트 월드맵입니다. 프로젝트 사이의 이동을 메뉴가 아니라 실제 인터랙션으로 만들었습니다.</p>
+  <dl class="build-facts">
+    <div><dt data-en="World map">월드맵</dt><dd data-en="Drawn on a canvas tile map (24×40 tiles)">캔버스 타일맵(24×40)으로 직접 그렸습니다</dd></div>
+    <div><dt data-en="Movement">이동</dt><dd data-en="The character walks to the tapped spot along a BFS-computed path">탭한 지점까지 BFS로 경로를 계산해 캐릭터가 걸어갑니다</dd></div>
+    <div><dt data-en="Stack">구성</dt><dd data-en="Plain HTML, CSS and JavaScript with no framework; Howler only for music">프레임워크 없이 HTML·CSS·JavaScript로 만들고, 음악에만 Howler를 썼습니다</dd></div>
+    <div><dt data-en="Access">접근성</dt><dd data-en="Every project is a link reachable by keyboard, and reduced-motion settings are respected">모든 프로젝트는 키보드로 닿는 링크이고, 움직임 줄이기 설정을 따릅니다</dd></div>
+  </dl>
+</div></section>
+<div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">경력</span></div>
+<section class="zone zone--log" id="log" aria-labelledby="lg-t"><div class="wrap">
+  <div class="hudhead"><span class="prog">01 / 03</span><h2 id="lg-t"><span data-en="Career">경력</span></h2><span class="label">경력</span></div>
+  <ol class="stages">
+    <li class="stg-card on"><span class="stg-no">03</span><span class="badge wip">현재</span>
+      <h3 data-en="Withmind Inc.">(주)위드마인드</h3><p class="rl">Frontend Developer</p><time data-en="2025.07 — Present">2025.07 — 현재</time>
+      <ul><li data-en="Holographic AI Kiosk: voice and touch ordering (Gemini API)">홀로그램 AI 키오스크 · 음성·터치 주문 (Gemini API)</li><li data-en="Jango: job platform for job seekers with disabilities (React · TypeScript)">장고 · 장애인 구직자 고용 플랫폼 (React · TypeScript)</li><li data-en="Jobkok: job postings, résumés, AI mock interviews">잡콕 · 공고·이력서·AI 모의면접</li><li data-en="Literacy Expedition and Interview King screens">문해력 탐험대 · 면접왕 화면</li></ul></li>
+    <li class="stg-card"><span class="stg-no">02</span><span class="badge">이전</span>
+      <h3 data-en="Zentry Inc.">(주)젠트리</h3><p class="rl">Frontend Developer</p><time data-en="2022.09 — 2025.02 (2 yrs 6 mos)">2022.09 — 2025.02 (2년 6개월)</time>
+      <ul><li data-en="Vet monitoring app screens and real-time readings (Flutter · TCP)">수의사용 모니터링 앱 · 실시간 수치 (Flutter · TCP)</li><li data-en="Official and admin website development">공식·관리자 웹사이트 개발</li></ul></li>
+    <li class="stg-card"><span class="stg-no">01</span><span class="badge aw">수상</span>
+      <h3 data-en="KEPCO KDN Idea Contest">한전KDN 아이디어 공모전</h3><p class="rl" data-en="Encouragement Award">장려상</p><time>2022.03</time>
+      <ul><li data-en="Metaverse Energy Exhibition">메타버스 에너지 전시관</li><li data-en="NEW:O startup project, 2022.02 — 2022.06 (backend 40% · frontend 30% · ideas 30%)">뉴오 창업 프로젝트 2022.02 — 2022.06 (백엔드 40% · 프론트엔드 30% · 아이디어 30%)</li></ul></li>
+  </ol>
+</div></section>
 
-    <section class="ground" id="career" aria-labelledby="career-t">
-      <div class="wrap">
-        <div class="sec-head"><div><span class="tag"><i class="ico ico--flag" aria-hidden="true"></i>quest log</span><h2 id="career-t" data-en="Career">경력</h2></div></div>
-        <ol class="quests">
-          <li class="quest quest--now"><div><p class="when" data-en="2025.07 — Present">2025.07 — 현재</p><span class="state">in progress</span></div><div><h3 data-en="Withmind Inc.">(주)위드마인드</h3><p>Frontend Developer</p><ul><li data-en="Holographic AI Kiosk: voice and touch ordering (Gemini API)">홀로그램 AI 키오스크 · 음성·터치 주문 화면 (Gemini API)</li><li data-en="Jango: job platform for job seekers with disabilities (React · TypeScript)">장고 · 장애인 구직자 고용 플랫폼 (React · TypeScript)</li><li data-en="Jobkok: job posts, resumes and AI mock interviews">잡콕 · 채용 공고·이력서·AI 모의면접 서비스</li><li data-en="Literacy Expedition: student learning and teacher diagnosis screens">문해력 탐험대 · 학생 학습·선생님 진단 화면</li><li data-en="Interview King: AI mock interview screen publishing">면접왕 · AI 모의면접 화면 퍼블리싱</li></ul></div></li>
-          <li class="quest"><div><p class="when" data-en="2022.09 — 2025.02 (2 yrs 6 mos)">2022.09 — 2025.02 (2년 6개월)</p><span class="state state--done">clear</span></div><div><h3 data-en="Zentry Inc.">(주)젠트리</h3><p>Frontend Developer</p><ul><li data-en="Vet monitoring app screens and real-time readings (Flutter · TCP)">수의사용 모니터링 앱 화면 · 실시간 수치 표시 (Flutter · TCP)</li><li data-en="Official and admin website development">공식·관리자 웹사이트 개발</li></ul></div></li>
-          <li class="quest"><div><p class="when">2022.03</p><span class="state state--award">award</span></div><div><h3 data-en="KEPCO KDN Idea Contest">한전KDN 아이디어 공모전</h3><p data-en="Encouragement Award (Metaverse Energy Exhibition)">장려상 (메타버스 에너지 전시관)</p></div></li>
-          <li class="quest"><div><p class="when">2022.02 — 2022.06</p><span class="state state--done">clear</span></div><div><h3 data-en="NEW:O">뉴오</h3><p data-en="Metaverse office startup (backend 40% · frontend 30% · ideas 30%)">메타버스 오피스 창업 프로젝트 (백엔드 40% · 프론트엔드 30% · 아이디어 30%)</p></div></li>
-        </ol>
-      </div>
-    </section>
+<div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">사이드 프로젝트</span></div>
+<section class="zone zone--inv" id="side" aria-labelledby="sd-t"><div class="wrap">
+  <div class="hudhead"><span class="prog">02 / 03</span><h2 id="sd-t"><span data-en="Personal projects">개인 작업물</span></h2><span class="label">사이드 프로젝트</span></div>
+  <div class="side-projects"><button class="side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side-body"><span data-en="Show 4 side projects">사이드 프로젝트 4개 보기</span><b aria-hidden="true">+</b></button>
+  <div class="side-body" id="side-body" hidden>
+  <ul class="inv">
+    <li><a class="item" href="mission.html?k=newo"><span class="itno">01/04</span><span class="ico" style="--tint:var(--lav)" aria-hidden="true"><i class="ic" style="--i:url(icons/gamepad.svg)"></i></span><strong data-en="NEW:O">뉴오</strong><p data-en="Pixel-art metaverse office">도트 그래픽 메타버스 오피스</p><ul class="chips"><li>Phaser.js</li><li>2022</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
+    <li><a class="item" href="mission.html?k=energy"><span class="itno">02/04</span><span class="ico" style="--tint:var(--lemon)" aria-hidden="true"><i class="ic" style="--i:url(icons/zap.svg)"></i></span><strong data-en="Metaverse Energy Exhibition">메타버스 에너지 전시관</strong><p data-en="Energy data exhibition">에너지 데이터 가상 전시</p><ul class="chips"><li>Unity</li><li>2021–22</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
+    <li><a class="item" href="mission.html?k=careform"><span class="itno">03/04</span><span class="ico" style="--tint:var(--pink)" aria-hidden="true"><i class="ic" style="--i:url(icons/home.svg)"></i></span><strong data-en="Carefarm">케어팜</strong><p data-en="Caregiver matching Android app">간병인 매칭 안드로이드 앱</p><ul class="chips"><li>Java</li><li>PHP</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
+    <li><a class="item" href="mission.html?k=sketchers"><span class="itno">04/04</span><span class="ico" style="--tint:var(--sky)" aria-hidden="true"><i class="ic" style="--i:url(icons/pencil.svg)"></i></span><strong data-en="Skeches">스케치스</strong><p data-en="Sketch reference Android app">스케치 자료 정리 앱</p><ul class="chips"><li>Java</li><li>2021</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
+  </ul>
+  </div></div>
+</div></section>
 
-    <section class="sky contact" id="contact" aria-labelledby="contact-t">
-      <div class="stars" aria-hidden="true"><i style="left:10%;top:16%"></i><i style="left:28%;top:30%"></i><i style="left:46%;top:10%"></i><i style="left:64%;top:24%"></i><i style="left:82%;top:12%"></i><i style="left:92%;top:34%"></i></div>
-      <div class="clouds" aria-hidden="true"><span class="cloud cloud--b"><i></i><i></i></span><span class="cloud cloud--d"><i></i><i></i></span></div>
-      <div class="wrap">
-        <h2 id="contact-t">continue?</h2>
-        <p data-en="If you would like to hear more about what I worked on or how I built it, feel free to reach out.">맡았던 일이나 구현 과정이 궁금하다면 편하게 연락해 주세요.</p>
-        <div class="btns">
-          <a class="pbtn" href="mailto:glass.xcx@gmail.com"><span class="tri" aria-hidden="true"></span><span data-en="Send an email">메일 보내기</span></a>
-          <a class="pbtn pbtn--ghost" href="https://github.com/theglass-1002" target="_blank" rel="noopener">GitHub</a>
-          <a class="pbtn pbtn--ghost" href="tel:01040965625">010-4096-5625</a>
-        </div>
-      </div>
-      <div class="skyline" aria-hidden="true">
-        <span class="layer layer--far"></span><span class="lights lights--far"></span>
-        <span class="layer layer--mid"></span><span class="lights lights--mid"></span>
-        <span class="layer layer--near"></span><span class="lights lights--near"></span>
-        <span class="trees trees--base"></span><span class="trees trees--hi"></span><span class="trees trees--trunk"></span><span class="snowline"></span>
-      </div>
-    </section>
-  </main>
+<div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">연락</span></div>
+<section class="zone zone--save" id="save" aria-labelledby="sv-t"><div class="wrap">
+  <div class="hudhead"><span class="prog">03 / 03</span><h2 id="sv-t"><span data-en="Contact">연락</span></h2><span class="label">연락</span></div>
+  <div class="savebox">
+    <div class="slot01"><span class="label" style="color:var(--tan)"></span><span class="av" aria-hidden="true"><svg viewBox="0 2 32 31" shape-rendering="crispEdges" aria-hidden="true" focusable="false" class="yuri32"><rect fill="#4A2E3A" x="13" y="2" width="6" height="1"/><rect fill="#4A2E3A" x="11" y="3" width="2" height="1"/><rect fill="#8A5A44" x="13" y="3" width="6" height="1"/><rect fill="#4A2E3A" x="19" y="3" width="2" height="1"/><rect fill="#4A2E3A" x="9" y="4" width="2" height="1"/><rect fill="#8A5A44" x="11" y="4" width="2" height="1"/><rect fill="#C08A62" x="13" y="4" width="3" height="1"/><rect fill="#8A5A44" x="16" y="4" width="5" height="1"/><rect fill="#4A2E3A" x="21" y="4" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="5" width="2" height="1"/><rect fill="#8A5A44" x="10" y="5" width="1" height="1"/><rect fill="#C08A62" x="11" y="5" width="3" height="1"/><rect fill="#8A5A44" x="14" y="5" width="4" height="1"/><rect fill="#FFE673" x="18" y="5" width="4" height="1"/><rect fill="#4A2E3A" x="22" y="5" width="2" height="1"/><rect fill="#4A2E3A" x="7" y="6" width="2" height="1"/><rect fill="#8A5A44" x="9" y="6" width="1" height="1"/><rect fill="#C08A62" x="10" y="6" width="2" height="1"/><rect fill="#8A5A44" x="12" y="6" width="8" height="1"/><rect fill="#FFE673" x="20" y="6" width="1" height="1"/><rect fill="#8A5A44" x="21" y="6" width="2" height="1"/><rect fill="#4A2E3A" x="23" y="6" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="7" width="2" height="1"/><rect fill="#8A5A44" x="8" y="7" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="7" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="8" width="2" height="1"/><rect fill="#8A5A44" x="8" y="8" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="8" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="9" width="2" height="1"/><rect fill="#8A5A44" x="8" y="9" width="5" height="1"/><rect fill="#4A2E3A" x="13" y="9" width="6" height="1"/><rect fill="#8A5A44" x="19" y="9" width="5" height="1"/><rect fill="#4A2E3A" x="24" y="9" width="2" height="1"/><rect fill="#4A2E3A" x="6" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="8" y="10" width="1" height="1"/><rect fill="#8A5A44" x="9" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="11" y="10" width="10" height="1"/><rect fill="#8A5A44" x="21" y="10" width="2" height="1"/><rect fill="#FFD9C9" x="23" y="10" width="1" height="1"/><rect fill="#4A2E3A" x="24" y="10" width="2" height="1"/><rect fill="#4A2E3A" x="7" y="11" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="11" width="16" height="1"/><rect fill="#4A2E3A" x="24" y="11" width="1" height="1"/><rect fill="#4A2E3A" x="7" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="12" width="3" height="1"/><rect fill="#2B1E33" x="11" y="12" width="1" height="1"/><rect fill="#FFFFEB" x="12" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="13" y="12" width="6" height="1"/><rect fill="#2B1E33" x="19" y="12" width="1" height="1"/><rect fill="#FFFFEB" x="20" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="21" y="12" width="3" height="1"/><rect fill="#4A2E3A" x="24" y="12" width="1" height="1"/><rect fill="#FFD9C9" x="8" y="13" width="3" height="1"/><rect fill="#2B1E33" x="11" y="13" width="2" height="1"/><rect fill="#FFD9C9" x="13" y="13" width="6" height="1"/><rect fill="#2B1E33" x="19" y="13" width="2" height="1"/><rect fill="#FFD9C9" x="21" y="13" width="3" height="1"/><rect fill="#FFD9C9" x="8" y="14" width="16" height="1"/><rect fill="#FF8FA8" x="9" y="15" width="2" height="1"/><rect fill="#FFD9C9" x="11" y="15" width="10" height="1"/><rect fill="#FF8FA8" x="21" y="15" width="2" height="1"/><rect fill="#FFD9C9" x="9" y="16" width="6" height="1"/><rect fill="#4A2E3A" x="15" y="16" width="2" height="1"/><rect fill="#FFD9C9" x="17" y="16" width="6" height="1"/><rect fill="#FFD9C9" x="10" y="17" width="12" height="1"/><rect fill="#4A2E3A" x="11" y="18" width="3" height="1"/><rect fill="#FFD9C9" x="14" y="18" width="4" height="1"/><rect fill="#4A2E3A" x="18" y="18" width="3" height="1"/><rect fill="#4A2E3A" x="10" y="19" width="3" height="1"/><rect fill="#8EDDD3" x="13" y="19" width="6" height="1"/><rect fill="#4A2E3A" x="19" y="19" width="3" height="1"/><rect fill="#4A2E3A" x="9" y="20" width="2" height="1"/><rect fill="#8EDDD3" x="11" y="20" width="10" height="1"/><rect fill="#4A2E3A" x="21" y="20" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="21" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="21" width="12" height="1"/><rect fill="#4A2E3A" x="22" y="21" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="22" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="22" width="12" height="1"/><rect fill="#4A2E3A" x="22" y="22" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="23" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="12" y="23" width="8" height="1"/><rect fill="#8EDDD3" x="20" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="22" y="23" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="24" width="2" height="1"/><rect fill="#8EDDD3" x="10" y="24" width="3" height="1"/><rect fill="#5E7185" x="13" y="24" width="6" height="1"/><rect fill="#8EDDD3" x="19" y="24" width="3" height="1"/><rect fill="#4A2E3A" x="22" y="24" width="2" height="1"/><rect fill="#4A2E3A" x="8" y="25" width="2" height="1"/><rect fill="#63B7AE" x="10" y="25" width="2" height="1"/><rect fill="#4A2E3A" x="12" y="25" width="8" height="1"/><rect fill="#8EDDD3" x="20" y="25" width="1" height="1"/><rect fill="#4A2E3A" x="21" y="25" width="3" height="1"/><rect fill="#4A2E3A" x="8" y="26" width="1" height="1"/><rect fill="#4A2E3A" x="10" y="26" width="12" height="1"/><rect fill="#4A2E3A" x="23" y="26" width="1" height="1"/><rect fill="#4A2E3A" x="10" y="27" width="12" height="1"/><rect fill="#4A2E3A" x="10" y="28" width="2" height="1"/><rect fill="#5E7185" x="12" y="28" width="2" height="1"/><rect fill="#4A2E3A" x="14" y="28" width="4" height="1"/><rect fill="#5E7185" x="18" y="28" width="2" height="1"/><rect fill="#4A2E3A" x="20" y="28" width="2" height="1"/><rect fill="#5E7185" x="11" y="29" width="10" height="1"/><rect fill="#4A2E3A" x="10" y="30" width="5" height="1"/><rect fill="#4A2E3A" x="17" y="30" width="5" height="1"/><rect fill="#FFE673" x="9" y="31" width="6" height="1"/><rect fill="#FFE673" x="17" y="31" width="6" height="1"/><rect fill="#FFE673" x="9" y="32" width="6" height="1"/><rect fill="#FFE673" x="17" y="32" width="6" height="1"/></svg></span><strong>YURI</strong><small>FRONTEND DEVELOPER</small><small class="stat"></small></div>
+    <div class="cont">
+      <h3 id="sv-h">프로젝트 이야기를 나눠요</h3>
+      <p data-en="If you would like to hear more about what I worked on or how I built it, feel free to reach out.">맡았던 일이나 구현 과정이 궁금하다면 편하게 연락해 주세요.</p>
+      <ul class="reach"><li><b>전화</b><a href="tel:01040965625">010-4096-5625</a></li><li><b>이메일</b><a href="mailto:glass.xcx@gmail.com">glass.xcx@gmail.com</a></li><li><b>GitHub</b><a href="https://github.com/theglass-1002" target="_blank" rel="noopener">github.com/theglass-1002</a></li></ul>
+      <div class="row"><a class="btn" href="mailto:glass.xcx@gmail.com">메일 보내기</a><a class="btn btn--ghost2" href="https://github.com/theglass-1002" target="_blank" rel="noopener">GitHub 보기</a></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><p>&copy; 2026 정유리</p><p>Music: “Chill lofi inspired” by omfgdude, made loopable by qubodup (CC0) · <a href="https://opengameart.org/content/chill-lofi-inspired-loop-edit" target="_blank" rel="noopener">OpenGameArt</a></p></footer>
 
-  <footer class="site-footer"><p class="foot" data-en="&amp;copy; 2026 Yuri Jung. All rights reserved.">&copy; 2026 정유리. All rights reserved.</p></footer>
+</div>
 
-  <script>
-  /* 스테이지를 고르면 모니터 채널이 바뀐다. 가만히 두면 오락실 데모처럼 작업 화면을 차례로 보여 준다 */
-  (function () {
-    var screens = document.querySelectorAll('.screen [data-k]'), ch = document.querySelector('.monitor .ch'), links = document.querySelectorAll('.stage a');
-    var order = ['home', 'kiosk', 'jango', 'jobkok', 'zentry'], cur = 'kiosk', timer = null;
-    function show(k) {
-      cur = k;
-      screens.forEach(function (i) { i.classList.toggle('is-on', i.dataset.k === k); });
-      ch.textContent = 'ch.' + order.indexOf(k) + ' ' + k;
-      links.forEach(function (a) { a.classList.toggle('is-on', a.dataset.k === k); });
-    }
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function demo() { stop(); if (calm) return; timer = setInterval(function () { var n = order[(order.indexOf(cur) + 1) % order.length]; show(n === 'home' ? 'kiosk' : n); }, 3200); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    links.forEach(function (a) {
-      a.addEventListener('mouseenter', function () { stop(); show(a.dataset.k); });
-      a.addEventListener('focus', function () { stop(); show(a.dataset.k); });
-    });
-    document.querySelector('.stages').addEventListener('mouseleave', function () { show('kiosk'); demo(); });
-    setTimeout(demo, 2400);
-    var sb = document.getElementById('side-toggle'), sl = document.getElementById('side-list');
-    if (sb && sl) sb.addEventListener('click', function () {
-      var open = sb.getAttribute('aria-expanded') === 'true';
-      sb.setAttribute('aria-expanded', open ? 'false' : 'true'); sl.hidden = open;
-      var en = document.documentElement.lang === 'en';
-      sb.textContent = open ? (en ? '+ Show 4 personal projects' : '+ 개인 작업물 4개 보기') : (en ? '− Hide personal projects' : '− 개인 작업물 접기');
-    });
-    var top = document.querySelector('[data-scroll-top]');
-    if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0 }); });
-  })();
-  </script>
-  <script src="locales/common.en.js?v=20261015q" defer></script>
-  <script src="js/site.js?v=20261016a" defer></script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* ---- KO/EN ---- */
+  var nodes=$$('[data-en]');
+  nodes.forEach(function(n){n.setAttribute('data-ko',n.innerHTML)});
+  var imgs=$$('[data-en-alt]');imgs.forEach(function(n){n.setAttribute('data-ko-alt',n.alt)});
+  var lb=$$('[data-en-label]');lb.forEach(function(n){n.setAttribute('data-ko-label',n.getAttribute('aria-label'))});
+  function setLang(l){
+    var en=l==='en';document.documentElement.lang=en?'en':'ko';
+    nodes.forEach(function(n){n.innerHTML=en?n.getAttribute('data-en'):n.getAttribute('data-ko')});
+    imgs.forEach(function(n){n.alt=en?n.getAttribute('data-en-alt'):n.getAttribute('data-ko-alt')});
+    lb.forEach(function(n){n.setAttribute('aria-label',en?n.getAttribute('data-en-label'):n.getAttribute('data-ko-label'))});
+    store('portfolio-lang',l);
+  }
+  var lang=$('#lang');
+  if(lang)lang.addEventListener('click',function(){setLang(document.documentElement.lang==='en'?'ko':'en')});
+  var q=new URLSearchParams(location.search).get('lang')||store('portfolio-lang');
+  if(q==='en')setLang('en');
+
+  /* ---- BGM (opt-in, Howler) ---- */
+  var SRC=['audio/menu-loop.ogg','audio/menu-loop.mp3'],TRACK='LOFI LOOP';
+  var btn=$('#bgm-play'),mute=$('#bgm-mute'),vol=$('#bgm-vol'),lab=$('#bgm-t'),bgm=$('#bgm'),howl=null,playing=false,muted=store('bgm-mute')==='1',failed=false;
+  var savedVol=parseInt(store('bgm-vol'),10);vol.value=isNaN(savedVol)?16:Math.max(0,Math.min(100,savedVol));
+  function ui(){
+    btn.setAttribute('aria-pressed',playing?'true':'false');
+    btn.setAttribute('aria-label',playing?'배경음악 일시정지':'배경음악 재생');
+    mute.setAttribute('aria-pressed',muted?'true':'false');
+    mute.setAttribute('aria-label',muted?'음소거 해제':'음소거');
+    lab.textContent=failed?'NO TRACK':(playing?TRACK:'BGM OFF');
+    vol.setAttribute('aria-valuetext',vol.value+'%');
+  }
+  function load(){
+    if(howl||failed)return;
+    if(typeof Howl==='undefined'){failed=true;ui();return}
+    try{howl=new Howl({src:SRC,loop:true,volume:vol.value/100,mute:muted,html5:true,preload:true,
+      onloaderror:function(){failed=true;playing=false;howl=null;ui()},
+      onplayerror:function(){playing=false;ui()}})}catch(e){failed=true;ui()}
+  }
+  function play(){load();if(!howl)return;try{howl.play();playing=true;store('bgm-on','1')}catch(e){playing=false}ui()}
+  function pause(){try{howl&&howl.pause()}catch(e){}playing=false;ui()}
+  btn.addEventListener('click',function(){playing?(store('bgm-on','0'),pause()):play();bgm.classList.add('open')});
+  mute.addEventListener('click',function(){muted=!muted;store('bgm-mute',muted?'1':'0');try{howl&&howl.mute(muted)}catch(e){}ui();bgm.classList.add('open')});
+  vol.addEventListener('input',function(){store('bgm-vol',vol.value);try{howl&&howl.volume(vol.value/100)}catch(e){}ui()});
+  /* 탭이 숨겨지면 일시정지. 돌아와도 자동으로 다시 재생하지 않고 사용자가 다시 누를 때만 재생 */
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)pause()});
+  ui();
+  /* 첫 방문 팝업 없음: 기본 꺼짐, 상단 메뉴의 BGM 버튼으로만 켠다 */
+
+})();
+</script>
+<script>
+/* ---- 월드맵: 선택 상태 · 하단 미션 패널 · URL hash · 방향키 ---- */
+(function(){
+  'use strict';
+  var D={
+    kiosk:{no:'01',st:'wip',ko:['홀로그램 AI 키오스크','음성이 끊겨도 터치로 주문을 이어가도록 처리','Frontend Developer · 음성·터치 주문, 결제, 관리자 모드, 실패 복구'],en:['Holographic AI Kiosk','Ordering continues by touch even when voice recognition fails.','Frontend Developer · voice/touch ordering, payment, admin mode, failure recovery'],tech:['Gemini API','음성 인식','Touch UI'],str:['음성 실패해도 터치로 이어짐','Gemini API 주문 해석','결제 실패 복구']},
+    jango:{no:'02',st:'wip',ko:['장고','장애 유형별로 면접 방식과 화면 지원 분리','Frontend Developer · 공고 탐색, 면접 준비 화면'],en:['Jango','Interview format and on-screen support change with the type of disability.','Frontend Developer · job search and interview prep screens'],tech:['React','TypeScript','Firebase'],str:['장애 유형별 맞춤 면접','접근성 우선 화면 설계','구직자·기업·복지관 3사이트']},
+    zentry:{no:'03',st:'done',ko:['젠트리 · 두리틀','여러 환자의 심박·호흡을 한 화면에서 실시간 확인','Frontend Developer · 수의사용 모니터링 앱·웹'],en:['Zentry · Doolittle','Several patients\' heart rate and breathing on one screen in real time.','Frontend Developer · vet monitoring app and web'],tech:['Flutter','Dart','React','TCP'],str:['심박·호흡 실시간 모니터링','가정·병원 화면 분리','Flutter · TCP']},
+    jobkok:{no:'04',st:'wip',ko:['잡콕','작성한 이력서를 바로 모의면접으로 연결','Frontend Developer · 공고·이력서·AI 모의면접 화면'],en:['Jobkok','The résumé you write goes straight into a mock interview.','Frontend Developer · postings, résumés, AI mock interview screens'],tech:['Java Spring','MySQL'],str:['이력서에서 모의면접까지 연결','AI 분석 리포트 화면','이력서 기반 공고 추천']},
+    literacy:{no:'05',st:'done',ko:['문해력 탐험대','학생 학습과 교사 진단 화면을 역할별로 분리','Frontend Developer · 학생·교사 화면'],en:['Literacy Expedition','Student learning and teacher diagnosis screens split by role.','Frontend Developer · student and teacher screens'],tech:['HTML','CSS','JavaScript'],str:['학생·교사 화면 분리','진단 리포트 3단계','기관 통계·자료 관리']},
+    interview:{no:'06',st:'done',ko:['면접왕','처음 이용해도 안내만 따라 면접을 마치는 화면','Frontend Developer · AI 모의면접 화면 퍼블리싱'],en:['Interview King','Screens that guide first-time users through the interview to the end.','Frontend Developer · AI mock-interview screens'],tech:['HTML','CSS','JavaScript'],str:['처음 써도 따라가는 흐름','응시 전 카메라·마이크 점검','결과 리포트 3단 구성']}
+  };
+  var order=Object.keys(D);
+  var objs=Array.prototype.slice.call(document.querySelectorAll('.obj')),lines=Array.prototype.slice.call(document.querySelectorAll('.paths line'));
+  var $=function(i){return document.getElementById(i)};
+  var coarse=window.matchMedia&&matchMedia('(hover: none)').matches;
+  var cur=null;
+  function t(a){return document.documentElement.lang==='en'?a.en:a.ko}
+  function select(k,fromHash){
+    if(!D[k])return;cur=k;var d=D[k],s=t(d);
+    objs.forEach(function(o){o.classList.toggle('is-sel',o.dataset.k===k);o.setAttribute('aria-current',o.dataset.k===k?'true':'false')});
+    lines.forEach(function(l){l.classList.toggle('on',l.dataset.k===k)});
+    var hc=document.querySelector('.hero-char'),sel=objs.filter(function(o){return o.dataset.k===k})[0];
+    if(hc&&sel&&window.innerWidth<=768){var mr=document.querySelector('.map').getBoundingClientRect(),r=sel.getBoundingClientRect();var onl=(r.left+r.width/2-mr.left)<mr.width/2;var cx=onl?r.right-mr.left+26:r.left-mr.left-26;hc.style.setProperty('--cx',cx+'px');hc.style.setProperty('--cy',(r.bottom-mr.top-14)+'px');hc.classList.toggle('face-l',!onl)}
+    if(hc&&sel&&window.innerWidth>768){var ox=parseFloat(sel.style.getPropertyValue('--x')),oy=parseFloat(sel.style.getPropertyValue('--y'));
+      var left=ox>85;var pl=parseFloat(hc.style.left)||50;var tx=ox>80?ox-9:ox+9;hc.style.left=tx+'%';hc.style.top='auto';hc.classList.toggle('face-l',tx<pl)}
+    var mp=document.querySelector('.map');
+    if(mp&&sel){var ti=objs.indexOf(sel)%6;clearTimeout(window.__mt);window.__mt=setTimeout(function(){if(mp.dataset.theme!==String(ti)){mp.classList.remove('swapping');void mp.offsetWidth;mp.dataset.theme=String(ti);document.body.dataset.theme=String(ti);mp.classList.add('swapping');}},(hc&&window.innerWidth>768)?420:0)}
+    $('m-stage').textContent=d.no+'번 프로젝트';
+    var b=$('m-badge');b.textContent=d.st==='wip'?'진행 중':'완료';b.className='badge'+(d.st==='wip'?' wip':'');
+    $('m-name').textContent=s[0];$('m-problem').textContent=s[1];$('m-role').textContent=s[2].replace(/^Frontend Developer\s*·\s*/,'');
+    $('m-tech').innerHTML=d.str.map(function(x,i){return '<li style="--c:var('+['--lemon','--mint','--pink'][i%3]+')">'+x+'</li>'}).join('');
+    $('m-go').href='mission.html?k='+k;
+    var im=$('m-img');im.src='img3/'+k+'.webp';
+    $('m-ch').textContent='ch.'+d.no+' '+k;
+    if(!fromHash){try{history.replaceState(null,'','#'+k)}catch(e){}}
+    if(!fromHash&&window.innerWidth<=768&&sel){try{sel.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+  }
+  objs.forEach(function(o){
+    var k=o.dataset.k;
+    o.addEventListener('mouseenter',function(){select(k)});
+    o.addEventListener('focus',function(){select(k)});
+    /* 터치 기기: 첫 탭은 선택, 같은 오브젝트를 다시 탭하면 이동 */
+    o.addEventListener('click',function(e){if(coarse&&cur!==k){e.preventDefault();select(k)}});
+  });
+  /* 방향키로 오브젝트 이동 */
+  document.querySelector('.map').addEventListener('keydown',function(e){
+    var i=order.indexOf(cur),n=-1;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%order.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+order.length)%order.length;
+    if(n>-1){e.preventDefault();var el=objs.filter(function(o){return o.dataset.k===order[n]})[0];el&&el.focus()}
+  });
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(D[h])select(h,true)});
+  var l=$('lang');if(l)l.addEventListener('click',function(){if(cur)select(cur,true)});
+  var mt=$('m-toggle'),mp=document.querySelector('.mission');
+  if(mt&&mp)mt.addEventListener('click',function(){var c=mp.classList.toggle('is-collapsed');mt.setAttribute('aria-expanded',c?'false':'true');$('m-caret').innerHTML=c?'&#9652;':'&#9662;'});
+  var h0=location.hash.slice(1);select(D[h0]?h0:'kiosk',true);
+})();
+</script>
+<script src="js/quest3.js?v=49"></script>
 </body>
 </html>

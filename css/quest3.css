@@ -62,9 +62,9 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}
 .cloud{position:absolute;height:20px;background:var(--paper);border:3px solid var(--ink);border-radius:999px}
 .skyline{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none}
 .layer,.lights{position:absolute;left:0;right:0;bottom:0;height:100%;-webkit-mask:var(--m) center bottom/auto 100% repeat-x;mask:var(--m) center bottom/auto 100% repeat-x}
-.layer--far{--m:url("../../images/scene/far.svg");background:#8A4F86;bottom:36px;height:84%}
-.layer--mid{--m:url("../../images/scene/mid.svg");background:#5A3563;bottom:18px;height:90%}
-.layer--near{--m:url("../../images/scene/near.svg");background:#2B1C36;bottom:0}
+.layer--far{--m:url("../images/scene/far.svg");background:#8A4F86;bottom:36px;height:84%}
+.layer--mid{--m:url("../images/scene/mid.svg");background:#5A3563;bottom:18px;height:90%}
+.layer--near{--m:url("../images/scene/near.svg");background:#2B1C36;bottom:0}
 .sun{left:46%!important;top:30px!important;width:48px!important;height:48px!important;background:#FFE673!important;box-shadow:none!important}
 .cloud{background:#FFB5B5!important}
 .stars{position:absolute;left:0;top:0;width:8px;height:8px;background:#FFFFEB;box-shadow:120px 34px #FFFFEB,260px 88px #FFFFEB,380px 24px #FFFFEB,540px 76px #FFFFEB,700px 40px #FFFFEB,860px 100px #FFFFEB,980px 28px #FFFFEB,1120px 84px #FFFFEB}
