@@ -121,7 +121,7 @@
     var RL={kiosk:['프론트엔드 개발 및 AI 연동','Frontend development & AI integration'],jango:['프론트엔드','Frontend'],zentry:['프론트엔드 개발','Frontend development'],jobkok:['프론트엔드 UI/UX 개발 및 백엔드 연동','Frontend UI/UX development & backend integration'],literacy:['프론트엔드 개발','Frontend development'],interview:['퍼블리싱','Web publishing']};
     document.getElementById('dlg-role').textContent=RL[k][L];document.getElementById('dlg-l1').textContent=L?'Problem':'문제';document.getElementById('dlg-l2').textContent=L?'My role':'내가 한 일';
     dgo.href='mission.html?k='+k;dgo.textContent=L?'View details':'자세히 보기';
-    dpor.innerHTML=SPR[i];dlg.hidden=false;dlg.removeAttribute('aria-hidden');
+    dpor.innerHTML=SPR[i];dlg.setAttribute('aria-labelledby','dlg-nm');dlg.setAttribute('aria-describedby','dlg-pr dlg-role');dlg.hidden=false;dlg.removeAttribute('aria-hidden');
     document.body.style.paddingBottom=(dlg.offsetHeight+24)+'px';
     var ob=objsEl[i];if(ob){var r=ob.getBoundingClientRect(),lim=window.innerHeight-dlg.offsetHeight-36;if(r.bottom>lim)window.scrollBy({top:r.bottom-lim,behavior:reduce?'auto':'smooth'});else if(r.top<72)window.scrollBy({top:r.top-80,behavior:reduce?'auto':'smooth'})}
     objsEl.forEach(function(o){o.classList.toggle('is-on',+o.dataset.i===i)});
