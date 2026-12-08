@@ -143,3 +143,20 @@
   paint(0);place();
   window.__tm={paint:paint,pos:pos,grid:GRID};
 })();
+
+/* R42 — 모바일 메뉴 토글 */
+(function(){
+  var t=document.getElementById('menu-toggle'),m=document.getElementById('site-menu');if(!t||!m)return;
+  function set(o){m.classList.toggle('is-open',o);t.setAttribute('aria-expanded',o?'true':'false')}
+  t.addEventListener('click',function(){set(!m.classList.contains('is-open'))});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('is-open')){set(false);t.focus()}});
+  document.addEventListener('click',function(e){if(!e.target.closest('.bar'))set(false)});
+  if(window.matchMedia){var q=window.matchMedia('(min-width:769px)');var f=function(e){if(e.matches)set(false)};q.addEventListener?q.addEventListener('change',f):q.addListener(f)}
+})();
+
+/* R42 — 사이드 프로젝트 접기 */
+(function(){
+  var b=document.getElementById('side-toggle'),p=document.getElementById('side-body');if(!b||!p)return;
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');p.hidden=o});
+})();
