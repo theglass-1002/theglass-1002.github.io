@@ -15,7 +15,7 @@
   $('d-period').textContent=d.period;$('d-nature').textContent=d.nature;$('d-role').textContent=d.role;
   $('d-problem').textContent=d.problem;
   $('d-did').innerHTML=d.did.map(function(x){var a=x.split(': ');var li=document.createElement('li');if(a.length>1){var s=document.createElement('strong');s.textContent=a.shift()+': ';li.appendChild(s);li.appendChild(document.createTextNode(a.join(': ')))}else li.textContent=x;return li.outerHTML}).join('');
-  $('d-solved').textContent=d.solved;
+  $('d-solved').textContent=d.solved;$('summary-problem').textContent=d.problem;$('summary-solved').textContent=d.solved;if(!d.solved){$('summary-solved').parentNode.hidden=true}
   $('d-tech').innerHTML=d.tech.map(function(t){var li=document.createElement('li');li.textContent=t;return li.outerHTML}).join('');
   if(d.result){$('d-res').textContent=d.result}else{$('d-res').textContent='정량 성과는 기재하지 않았습니다. 구현 과정과 화면별 설명은 전체 사례에서 확인할 수 있습니다.'}
   $('d-orig').href='../../projects/'+k+'.html';

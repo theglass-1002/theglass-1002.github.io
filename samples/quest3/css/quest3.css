@@ -511,3 +511,11 @@ body:has(.dlg:not([hidden])) .tm-help{display:none}
 .slots .slot button{font:800 13px/1.25 var(--body);white-space:normal;letter-spacing:0}
 .slots .slot button i{flex:none}
 .item,.hud,.invbox{box-shadow:4px 4px 0 #34243F}
+
+/* R44 — 대화창 위계, 대표 프로젝트 */
+.dlg-tx .dlg-line{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px;margin:5px 0 0;font:600 14px/1.4 var(--body);color:#34243F;-webkit-line-clamp:unset;display:grid}
+.dlg-label{color:#7B5B78;font-size:11px;font-weight:900;line-height:1.7}
+@media (max-width:479px){.dlg-tx .dlg-line{grid-template-columns:48px minmax(0,1fr);gap:5px;font-size:13px;line-height:1.35}.dlg-tx b{font-size:16px}}
+.tm-obj--featured{z-index:5}
+.tm-featured-label{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);padding:2px 6px;background:#34243F;border:2px solid #FFE673;color:#FFE673;font:900 11px/1.2 var(--body);white-space:nowrap;pointer-events:none}
+.tm-obj--featured:focus-visible{outline:3px solid #FF8A5B;outline-offset:5px}
