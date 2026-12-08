@@ -441,7 +441,7 @@ body[data-theme='5'] .bar{background:#6FD0F7!important}
 .tmap{display:block;position:relative;margin:4px 0 12px;order:2}
 .intro>div:first-child{padding-top:2px!important}.title{font-size:17px!important;line-height:1.35!important;margin:0!important}.tagline{display:none!important}.sub{font-size:13px!important;margin-top:2px!important}
 .tm-help{display:block;box-sizing:border-box;min-height:32px;margin:0 0 8px;padding:0 4px;background:#FFF4E0;border:2px solid #34243F;font:700 13px/28px var(--body);color:#34243F;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:360px){.tm-help{font-size:12px}}
-.intro .sub{display:none!important}
+.intro .sub{display:block;margin:2px 0 0;font:800 12px/1.4 var(--body)}
 .ask{inset:70px 8px auto 8px!important;background:none!important;padding:0!important;pointer-events:none;align-items:flex-start!important}
 .ask .panel{pointer-events:auto;max-width:none!important;width:100%;padding:12px 14px!important;box-shadow:0 4px 0 #34243F!important;display:flex;align-items:center;gap:10px;text-align:left!important}
 .ask h2{font-size:12px!important;margin:0!important;line-height:1.4}.ask p{display:none}.ask .row{gap:8px!important;margin-left:auto}
@@ -506,3 +506,8 @@ body:has(.dlg:not([hidden])) .tm-help{display:none}
 .build-facts dt{color:#7B5B78;font:800 14px var(--body)}
 .build-facts dd{margin:0;color:#34243F;font:600 16px/1.5 var(--body)}
 @media (max-width:480px){.build-facts>div{grid-template-columns:1fr;gap:4px}}
+
+/* R43 — 핵심 역량 칩 한글화, 카드 그림자 토큰 */
+.slots .slot button{font:800 13px/1.25 var(--body);white-space:normal;letter-spacing:0}
+.slots .slot button i{flex:none}
+.item,.hud,.invbox{box-shadow:4px 4px 0 #34243F}
