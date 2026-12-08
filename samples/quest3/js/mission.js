@@ -15,7 +15,7 @@
   $('d-period').textContent=d.period;$('d-nature').textContent=d.nature;$('d-role').textContent=d.role;
   $('d-problem').textContent=d.problem;
   $('d-did').innerHTML=d.did.map(function(x){var a=x.split(': ');var li=document.createElement('li');if(a.length>1){var s=document.createElement('strong');s.textContent=a.shift()+': ';li.appendChild(s);li.appendChild(document.createTextNode(a.join(': ')))}else li.textContent=x;return li.outerHTML}).join('');
-  $('d-solved').textContent=d.solved;$('summary-problem').textContent=d.problem;$('summary-solved').textContent=d.solved;if(!d.solved){$('summary-solved').parentNode.hidden=true}
+  $('d-solved').textContent=d.solved;var SH={"kiosk": "음성이 끊겨도 터치로 주문을 이어가도록 처리", "jango": "장애 유형별로 면접 방식과 화면 지원 분리", "zentry": "여러 환자의 심박·호흡을 한 화면에서 실시간 확인", "jobkok": "작성한 이력서를 바로 모의면접으로 연결", "literacy": "학생 학습과 교사 진단 화면을 역할별로 분리", "interview": "처음 이용해도 안내만 따라 면접을 마치는 화면"};$('summary-problem').textContent=SH[k]||d.problem;$('summary-solved').textContent=d.solved;if(!d.solved){$('summary-solved').parentNode.hidden=true}
   $('d-tech').innerHTML=d.tech.map(function(t){var li=document.createElement('li');li.textContent=t;return li.outerHTML}).join('');
   if(d.result){$('d-res').textContent=d.result}else{$('d-res').textContent='정량 성과는 기재하지 않았습니다. 구현 과정과 화면별 설명은 전체 사례에서 확인할 수 있습니다.'}
   $('d-orig').href='../../projects/'+k+'.html';
