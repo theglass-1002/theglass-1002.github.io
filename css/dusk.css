@@ -1150,3 +1150,8 @@ body.dusk:not(.home) .prose .fig-pair--photos figure figcaption { text-align: le
   body.dusk:not(.home) .prose figure.devices .devices__phone { position: static; width: calc(26% - 6px); box-shadow: 3px 3px 0 var(--pg-line); }
   body.dusk:not(.home) .prose figure.devices figcaption { width: 100%; margin-top: 0; }
 }
+
+/* 개인 작업물 접기 */
+.side-toggle { margin: 0 0 16px; min-height: 44px; }
+#side-list[hidden] { display: none; }
+.demo-link { margin: 16px 0 0; font-size: 15px; }

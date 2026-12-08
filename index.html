@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/style.css?v=20261103a">
-  <link rel="stylesheet" href="css/dusk.css?v=20261103n">
+  <link rel="stylesheet" href="css/dusk.css?v=20261208a">
   <link rel="stylesheet" href="css/flair.css?v=20261016a">
   <script src="js/time.js?v=20261014g"></script>
   <script>/* 영어로 열릴 때 한국어가 먼저 비치지 않도록 — site.js 가 번역을 끝내면 해제한다 */
@@ -86,18 +86,18 @@
         </div>
         <figure class="monitor">
           <div class="screen">
-            <div class="tgrid is-on" data-k="home">
+            <div class="tgrid" data-k="home">
               <a href="projects/kiosk.html"><figure><img src="images/projects/kiosk/hero.webp" width="1462" height="2600" alt="홀로그램 AI 키오스크 화면" data-en-alt="Holographic AI Kiosk screen" loading="lazy"><figcaption>stage 1</figcaption></figure></a>
               <a href="projects/jango.html"><figure><img src="images/projects/jango/jango-main-cropped.webp" width="1600" height="1000" alt="장고 화면" data-en-alt="Jango screen" loading="lazy"><figcaption>stage 2</figcaption></figure></a>
               <a href="projects/jobkok.html"><figure><img src="images/projects/jobkok/jobkok-main-cropped.webp" width="1600" height="1075" alt="잡콕 화면" data-en-alt="Jobkok screen" loading="lazy"><figcaption>stage 3</figcaption></figure></a>
               <a href="projects/zentry.html"><figure><img src="images/projects/zentry/zentry-device-hero.webp" width="1600" height="1067" alt="두리틀 밴드를 찬 반려견 사진" data-en-alt="Dog wearing a Doolittle band" loading="lazy"><figcaption>stage 4</figcaption></figure></a>
             </div>
-            <img data-k="kiosk" src="images/projects/kiosk/hero.webp" width="1462" height="2600" alt="" loading="lazy">
+            <img class="is-on" data-k="kiosk" src="images/projects/kiosk/hero.webp" width="1462" height="2600" alt="" fetchpriority="high">
             <img data-k="jango" src="images/projects/jango/jango-main-cropped.webp" width="1600" height="1000" alt="" loading="lazy">
             <img data-k="jobkok" src="images/projects/jobkok/jobkok-main-cropped.webp" width="1600" height="1075" alt="" loading="lazy">
             <img data-k="zentry" src="images/projects/zentry/zentry-device-hero.webp" width="1600" height="1067" alt="" loading="lazy">
           </div>
-          <figcaption aria-hidden="true"><span class="ch">ch.0 home</span><span class="led">power</span></figcaption>
+          <figcaption aria-hidden="true"><span class="ch">ch.1 kiosk</span><span class="led">power</span></figcaption>
         </figure>
       </section>
     </div>
@@ -151,7 +151,8 @@
 
         <div class="bonus">
           <div class="sec-head"><div><span class="tag"><i class="ico ico--star" aria-hidden="true"></i>side quests</span><h2 data-en="Personal projects">개인 작업물</h2></div></div>
-          <ul class="list">
+          <button class="pbtn pbtn--ghost side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side-list" data-en="+ Show 4 personal projects">+ 개인 작업물 4개 보기</button>
+          <ul class="list" id="side-list" hidden>
         <li class="row" data-accent="violet">
           <div class="thumb"><img src="images/projects/newo/newo-landing.webp" width="1180" height="634" alt="뉴오 랜딩 페이지" data-en-alt="NEW:O landing page" loading="lazy"></div>
           <div class="body"><h3><a href="projects/newo.html" data-en="NEW:O">뉴오</a></h3><p data-en="Pixel-art metaverse office · startup project">도트 그래픽 메타버스 오피스 · 창업 프로젝트</p></div>
@@ -173,6 +174,7 @@
           <div class="meta"><ul class="chips-s"><li>2021</li><li>Java</li></ul><span class="go" aria-hidden="true"><span data-en="View">보기</span><span class="tri"></span></span></div>
         </li>
           </ul>
+          <p class="demo-link"><a href="samples/quest3/" data-en="Interactive demo: world-map version of this portfolio (canvas tilemap · BFS pathfinding)">인터랙티브 데모: 월드맵으로 보는 포트폴리오 (캔버스 타일맵 · BFS 길찾기)</a></p>
         </div>
       </div>
     </section>
@@ -258,7 +260,7 @@
   /* 스테이지를 고르면 모니터 채널이 바뀐다. 가만히 두면 오락실 데모처럼 작업 화면을 차례로 보여 준다 */
   (function () {
     var screens = document.querySelectorAll('.screen [data-k]'), ch = document.querySelector('.monitor .ch'), links = document.querySelectorAll('.stage a');
-    var order = ['home', 'kiosk', 'jango', 'jobkok', 'zentry'], cur = 'home', timer = null;
+    var order = ['home', 'kiosk', 'jango', 'jobkok', 'zentry'], cur = 'kiosk', timer = null;
     function show(k) {
       cur = k;
       screens.forEach(function (i) { i.classList.toggle('is-on', i.dataset.k === k); });
@@ -266,14 +268,21 @@
       links.forEach(function (a) { a.classList.toggle('is-on', a.dataset.k === k); });
     }
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function demo() { stop(); if (calm) return; timer = setInterval(function () { show(order[(order.indexOf(cur) + 1) % order.length]); }, 3200); }
+    function demo() { stop(); if (calm) return; timer = setInterval(function () { var n = order[(order.indexOf(cur) + 1) % order.length]; show(n === 'home' ? 'kiosk' : n); }, 3200); }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     links.forEach(function (a) {
       a.addEventListener('mouseenter', function () { stop(); show(a.dataset.k); });
       a.addEventListener('focus', function () { stop(); show(a.dataset.k); });
     });
-    document.querySelector('.stages').addEventListener('mouseleave', function () { show('home'); demo(); });
+    document.querySelector('.stages').addEventListener('mouseleave', function () { show('kiosk'); demo(); });
     setTimeout(demo, 2400);
+    var sb = document.getElementById('side-toggle'), sl = document.getElementById('side-list');
+    if (sb && sl) sb.addEventListener('click', function () {
+      var open = sb.getAttribute('aria-expanded') === 'true';
+      sb.setAttribute('aria-expanded', open ? 'false' : 'true'); sl.hidden = open;
+      var en = document.documentElement.lang === 'en';
+      sb.textContent = open ? (en ? '+ Show 4 personal projects' : '+ 개인 작업물 4개 보기') : (en ? '− Hide personal projects' : '− 개인 작업물 접기');
+    });
     var top = document.querySelector('[data-scroll-top]');
     if (top) top.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0 }); });
   })();
