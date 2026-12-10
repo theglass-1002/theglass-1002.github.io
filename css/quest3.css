@@ -522,3 +522,14 @@ body:has(.dlg:not([hidden])) .tm-help{display:none}
 
 /* 제목 대비 */
 .title b{color:#C2294B;text-shadow:2px 2px 0 #fff,3px 3px 0 var(--ink)}
+
+/* v54 — 기술 스택 주력/서브 구분, 사이트 제작 결정 목록, 개인 작업물 기본 노출 */
+.invg p.main{margin-top:8px;padding:10px 12px;background:#FFF4E0;border-left:4px solid #9D4570;font-size:16px}
+.invg p.main b{color:#34243F}
+.invg p.sub{margin-top:12px;padding-top:10px;border-top:2px dashed rgba(52,36,63,.28);font-size:14px;line-height:1.6;color:#5B4761}
+.invg p.sub b{color:#7B5B78}
+.build-sub{margin:22px 0 10px!important}
+.build-link{margin:14px 0 0;font:800 14px/1.6 var(--body)}
+.build-link a{color:#34243F;text-decoration:underline;text-underline-offset:3px}
+.build-link a:hover{color:#9D4570}
+.side-lead{max-width:66ch;margin:0 0 18px;font:600 17px/1.7 var(--body);color:#34243F}

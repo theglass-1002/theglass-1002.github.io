@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/quest3.css?v=53">
+<link rel="stylesheet" href="css/quest3.css?v=54">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
@@ -108,18 +108,27 @@
       <dl class="facts2"><div><dt data-en="Total experience">총경력</dt><dd data-en="4 yrs">4년</dd></div></dl>
     </div>
     <div class="invbox"><p class="label">기술 스택</p>
-      <div class="invg"><p><b>Frontend</b> HTML · CSS · JavaScript · TypeScript · React · Vite</p><p><b>Mobile</b> Flutter · Dart · Android · Java</p><p><b>Backend · Data</b> Firebase · Java Spring · MySQL · PHP · TCP</p><p><b>AI · Interactive</b> Gemini API · Speech recognition · Unity · Phaser.js</p></div></div>
+<div class="invg">
+<p class="main" data-en="<b>Core · Frontend</b> React · TypeScript · JavaScript · Flutter · Vite · HTML · CSS"><b>주력 · Frontend</b> React · TypeScript · JavaScript · Flutter · Vite · HTML · CSS</p>
+<p data-en="<b>Brought into the screen</b> Gemini API voice ordering · RESTful API · Firebase · TCP·WebSocket streams"><b>화면에 붙여 쓴 것</b> Gemini API 음성 주문 · RESTful API · Firebase · TCP·WebSocket 실시간 수신</p>
+<p data-en="<b>Team tools</b> Git · Figma"><b>협업 도구</b> Git · Figma</p>
+<p class="sub" data-en="<b>Server · app experience</b> Java Spring · MySQL · PHP · Android(Java) · Unity · Phaser.js — handled directly when a screen needed the other end"><b>서버 · 앱 경험</b> Java Spring · MySQL · PHP · Android(Java) · Unity · Phaser.js — 화면을 끝까지 붙이려고 직접 다뤄 본 것</p>
+</div></div>
   </div>
 </div></section>
 <section class="zone zone--build" id="build" aria-labelledby="bd-t"><div class="wrap">
   <div class="hudhead"><span class="prog">BUILD</span><h2 id="bd-t"><span data-en="How this site is built">사이트 제작</span></h2><span class="label">BUILD</span></div>
-  <p class="build-lead" data-en="This portfolio is a single pixel-art world map. Projects are opened by moving the character on the map.">이 포트폴리오는 도트 월드맵 한 장으로 구성했습니다. 맵에서 캐릭터를 움직여 프로젝트를 엽니다.</p>
+  <p class="build-lead" data-en="This portfolio is one pixel-art world map. Six projects stand on it and the character walks over to open one. Below are the decisions I made building it.">이 포트폴리오는 도트 월드맵 한 장입니다. 프로젝트 6개를 맵 위에 세워 두고, 캐릭터가 걸어가서 엽니다. 만들면서 내린 결정을 그대로 적었습니다.</p>
+  <p class="label build-sub" data-en="Decisions">내린 결정</p>
   <dl class="build-facts">
-    <div><dt data-en="World map">월드맵</dt><dd data-en="Canvas tile map (24×40 tiles)">캔버스 타일맵(24×40)</dd></div>
-    <div><dt data-en="Movement">이동</dt><dd data-en="The character walks to the tapped spot along a BFS-computed path">탭한 지점까지 BFS로 경로를 계산해 캐릭터가 걸어갑니다</dd></div>
-    <div><dt data-en="Stack">구성</dt><dd data-en="HTML, CSS and JavaScript without a framework; Howler for music">프레임워크 없이 HTML·CSS·JavaScript로 작성했고, 음악 재생에만 Howler를 썼습니다</dd></div>
-    <div><dt data-en="Access">접근성</dt><dd data-en="Every project is a keyboard-reachable link; reduced-motion setting is applied">모든 프로젝트는 키보드로 접근 가능한 링크이며, 움직임 줄이기 설정을 적용했습니다</dd></div>
+    <div><dt data-en="Canvas">캔버스</dt><dd data-en="Why not React: only the character's tile coordinate keeps changing here, and everything else is six fixed links. So the state is one coordinate object and 24×40 tiles of 16px are drawn straight onto canvas. React and TypeScript are what I use at work; this screen had no state that needed that structure.">왜 React를 쓰지 않았나. 이 화면에서 계속 바뀌는 값은 캐릭터의 격자 좌표 하나이고, 나머지는 프로젝트 6개 링크로 고정입니다. 그래서 상태를 좌표 객체 하나로 두고 16px 타일 24×40개를 캔버스에 직접 그립니다. React·TypeScript는 실무에서 쓰는 도구이고, 이 화면에는 그 구조가 필요한 상태가 없었습니다.</dd></div>
+    <div><dt data-en="Path">경로 탐색</dt><dd data-en="A four-direction BFS computes the path to the tapped tile. Tiles you cannot walk on (trees, water, buildings) are filtered out, so the character follows the road instead of cutting through walls.">탭한 지점까지 4방향 BFS로 경로를 직접 계산합니다. 걸을 수 없는 타일(나무·물·건물)을 걸러 내고, 캐릭터는 벽을 뚫지 않고 길을 따라 걷습니다.</dd></div>
+    <div><dt data-en="Access">접근성</dt><dd data-en="A picture drawn on canvas has nothing for a screen reader to read, so the six projects are real links laid over the canvas, reachable with Tab and the arrow keys. The selected one is marked with aria-current, and with reduced motion on the walking animation and dust effects stop.">캔버스에 그린 그림은 스크린리더가 읽지 못하기 때문에, 프로젝트 6개는 캔버스 위에 올린 실제 링크로 두고 Tab·방향키로 선택되게 했습니다. 선택 상태는 aria-current로 알리고, 움직임 줄이기 설정이면 걷기 애니메이션과 효과를 멈춥니다.</dd></div>
+    <div><dt data-en="Copy">문구 분리</dt><dd data-en="Project summaries live in a data object in js/mission.js and the detail-page copy in js/gallery-data.js, so text can change without touching markup.">프로젝트 요약은 js/mission.js의 데이터 객체, 상세 페이지 문구는 js/gallery-data.js로 나눴습니다. 글을 고칠 때 마크업을 건드리지 않습니다.</dd></div>
+    <div><dt data-en="Size">용량</dt><dd data-en="Inline SVG in 139 places plus the CSS and JS were split into files, taking index.html from 1.29MB down to about 70KB.">인라인 SVG 139곳과 CSS·JS를 파일로 분리해 index.html을 1.29MB에서 약 70KB로 줄였습니다.</dd></div>
+    <div><dt data-en="Stack">구성</dt><dd data-en="HTML, CSS and JavaScript with no framework; Howler only for the background loop (CC0).">프레임워크 없이 HTML·CSS·JavaScript로 작성했고, 배경음악 재생에만 Howler를 썼습니다(CC0 루프).</dd></div>
   </dl>
+  <p class="build-link"><a href="https://github.com/theglass-1002/theglass-1002.github.io" target="_blank" rel="noopener" data-en="Read the site code on GitHub →">사이트 코드 GitHub에서 보기 →</a></p>
 </div></section>
 <div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">경력</span></div>
 <section class="zone zone--log" id="log" aria-labelledby="lg-t"><div class="wrap">
@@ -140,15 +149,13 @@
 <div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">사이드 프로젝트</span></div>
 <section class="zone zone--inv" id="side" aria-labelledby="sd-t"><div class="wrap">
   <div class="hudhead"><span class="prog">02 / 03</span><h2 id="sd-t"><span data-en="Personal projects">개인 작업물</span></h2><span class="label">사이드 프로젝트</span></div>
-  <div class="side-projects"><button class="side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side-body"><span data-en="Show 4 side projects">사이드 프로젝트 4개 보기</span><b aria-hidden="true">+</b></button>
-  <div class="side-body" id="side-body" hidden>
+  <p class="side-lead" data-en="Work I planned and built myself in 2021–2022: two team projects and two I did alone. They are earlier than the screens above, and I keep them because they are where I first took a product from planning to a working app.">2021~2022년에 기획부터 구현까지 맡아 만든 초기 작업물입니다. 팀 프로젝트 2개, 1인 개발 2개.</p>
   <ul class="inv">
     <li><a class="item" href="mission.html?k=newo"><span class="itno">01/04</span><span class="ico" style="--tint:var(--lav)" aria-hidden="true"><i class="ic" style="--i:url(/icons/gamepad.svg)"></i></span><strong data-en="NEW:O">뉴오</strong><p data-en="Pixel-art metaverse office">도트 그래픽 메타버스 오피스</p><ul class="chips"><li>Phaser.js</li><li>2022</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
     <li><a class="item" href="mission.html?k=energy"><span class="itno">02/04</span><span class="ico" style="--tint:var(--lemon)" aria-hidden="true"><i class="ic" style="--i:url(/icons/zap.svg)"></i></span><strong data-en="Metaverse Energy Exhibition">메타버스 에너지 전시관</strong><p data-en="Energy data exhibition">에너지 데이터 가상 전시</p><ul class="chips"><li>Unity</li><li>2021–22</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
     <li><a class="item" href="mission.html?k=careform"><span class="itno">03/04</span><span class="ico" style="--tint:var(--pink)" aria-hidden="true"><i class="ic" style="--i:url(/icons/home.svg)"></i></span><strong data-en="Carefarm">케어팜</strong><p data-en="Caregiver matching Android app">간병인 매칭 안드로이드 앱</p><ul class="chips"><li>Java</li><li>PHP</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
     <li><a class="item" href="mission.html?k=sketchers"><span class="itno">04/04</span><span class="ico" style="--tint:var(--sky)" aria-hidden="true"><i class="ic" style="--i:url(/icons/pencil.svg)"></i></span><strong data-en="Skeches">스케치스</strong><p data-en="Sketch reference Android app">스케치 자료 정리 앱</p><ul class="chips"><li>Java</li><li>2021</li></ul><span class="ins">자세히 보기 &#9654;</span></a></li>
   </ul>
-  </div></div>
 </div></section>
 
 <div class="railline" aria-hidden="true"><span class="node"></span><span class="rl-t">연락</span></div>
@@ -287,6 +294,6 @@
   var h0=location.hash.slice(1);select(D[h0]?h0:'kiosk',true);
 })();
 </script>
-<script src="js/quest3.js?v=53"></script>
+<script src="js/quest3.js?v=54"></script>
 </body>
 </html>

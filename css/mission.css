@@ -353,3 +353,7 @@ footer{padding:0 24px 96px;text-align:center;color:var(--mute);font-size:14px}fo
 .shots .main{height:auto;min-height:0;max-height:none;padding:8px;background:linear-gradient(135deg,var(--bg2),var(--paper))}
 .shots .main img{width:auto;max-width:100%;height:auto;max-height:560px}
 .gtools .btn{min-height:44px}
+
+/* v54 — 프로젝트 상세: 설계에서 왜 그렇게 했는지 */
+.cs .why{padding:12px 14px;background:#FFF4E0;border-left:4px solid #7B5B78;max-width:760px}
+.cs .solved .why{padding:0;background:none;border-left:0}
